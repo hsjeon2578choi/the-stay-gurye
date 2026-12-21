@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hsjeon2578choi.github.io/the-stay-gurye/sitemap.xml
