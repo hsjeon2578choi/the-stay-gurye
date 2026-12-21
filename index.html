@@ -458,7 +458,7 @@ footer {
   <section class="gallery" aria-label="더 머물다 펜션 프라이빗 자쿠지 사진 갤러리">
     <figure class="gallery-item">
       <a href="./assets/jacuzzi-full.jpg" target="_blank" rel="noopener">
-        <img src="./assets/jacuzzi-full.jpg" alt="물을 채운 프라이빗 자쿠지와 대나무 가림막, 수건과 발매트" width="1024" height="1059" loading="lazy">
+        <img src="./assets/jacuzzi-full.jpg" alt="물을 채운 프라이빗 자쿠지와 대나무 가림막, 수건과 발매트" loading="lazy">
       </a>
       <figcaption><strong>프라이빗 자쿠지</strong>대나무 가림막으로 둘러싸인 아늑한 자쿠지 공간</figcaption>
     </figure>
@@ -526,7 +526,7 @@ footer {
       </a>
       <div class="room-card-body">
         <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
-        <h3>복층 스파 101호</h3>
+        <h3>복층 스파 객실 · 개별 바비큐</h3>
         <p>침실과 복층, 실내 자쿠지를 갖추고 개별 바비큐를 함께 즐길 수 있는 복층형 객실입니다.</p>
         <ul class="room-card-tags">
           <li>침실 + 복층</li>
@@ -537,11 +537,11 @@ footer {
     </article>
     <article class="room-card">
       <a class="room-card-media" href="./assets/room-duplex.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-duplex.jpg" alt="복층 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 복층 객실 전체 모습" width="904" height="1010" loading="lazy">
+        <img src="./assets/room-duplex.jpg" alt="복층 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 복층 객실 전체 모습" loading="lazy">
       </a>
       <div class="room-card-body">
         <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
-        <h3>복층 스파 102호</h3>
+        <h3>복층 스파 객실 · 수영장 인접</h3>
         <p>침실과 복층, 실내 자쿠지를 갖추고 야외 수영장과 가까운 복층형 객실입니다.</p>
         <ul class="room-card-tags">
           <li>침실 + 복층</li>
@@ -605,7 +605,7 @@ footer {
     </figure>
     <figure class="gallery-item">
       <a href="./assets/room-duplex.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-duplex.jpg" alt="복층으로 올라가는 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 복층 객실 전체 모습" width="904" height="1010" loading="lazy">
+        <img src="./assets/room-duplex.jpg" alt="복층으로 올라가는 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 복층 객실 전체 모습" loading="lazy">
       </a>
       <figcaption><strong>복층 전체 구조</strong>복층 계단과 2층 난간, 다이닝 테이블, 주방, 침실이 한눈에 보이는 객실 전체 뷰</figcaption>
     </figure>
@@ -643,19 +643,19 @@ footer {
 
       <div class="field">
         <label>객실 선택 (복층형 · 기준 2인 / 최대 4인)</label>
-        <button type="button" class="room-btn" data-room="101" aria-pressed="true">
+        <button type="button" class="room-btn" data-room="bbq" aria-pressed="true">
           <div>
-            <strong>복층 스파 101호 · 개별 바비큐</strong><br>
+            <strong>복층 스파 객실 · 개별 바비큐</strong><br>
             <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 실내 자쿠지 · 개별 바비큐</span>
           </div>
-          <span class="room-price" id="p101">-</span>
+          <span class="room-price" id="price-bbq">-</span>
         </button>
-        <button type="button" class="room-btn" data-room="102" aria-pressed="false">
+        <button type="button" class="room-btn" data-room="pool" aria-pressed="false">
           <div>
-            <strong>복층 스파 102호 · 수영장 인접</strong><br>
+            <strong>복층 스파 객실 · 수영장 인접</strong><br>
             <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 실내 자쿠지 · 수영장 인접</span>
           </div>
-          <span class="room-price" id="p102">-</span>
+          <span class="room-price" id="price-pool">-</span>
         </button>
       </div>
 
@@ -762,7 +762,8 @@ const today = new Date();
 today.setDate(today.getDate() + 3);
 checkinEl.value = today.toISOString().slice(0, 10);
 
-let selectedRoom = '101';
+let selectedRoom = 'bbq';
+const ROOM_LABELS = { bbq: '복층 스파 객실 · 개별 바비큐', pool: '복층 스파 객실 · 수영장 인접' };
 
 function buildMessage(total, info) {
   const name = document.getElementById('guest-name').value.trim() || '미입력';
@@ -771,17 +772,17 @@ function buildMessage(total, info) {
   const kids = document.getElementById('kids').value;
   const jac = document.getElementById('opt-jacuzzi').checked ? '이용' : '미이용';
   const bbq = document.getElementById('opt-bbq').checked ? '이용' : '미이용';
-  return `[더 머물다 펜션 예약 문의]\n• 체크인: ${checkinEl.value} (1박)\n• 객실: 복층 스파 ${selectedRoom}호\n• 인원: 성인 ${adults}명, 아동 ${kids}명\n• 옵션: 자쿠지(${jac}), 바비큐(${bbq})\n• 예상 합계: ${total.toLocaleString()}원\n• 예약자: ${name} (${phone})`;
+  return `[더 머물다 펜션 예약 문의]\n• 체크인: ${checkinEl.value} (1박)\n• 객실: ${ROOM_LABELS[selectedRoom]}\n• 인원: 성인 ${adults}명, 아동 ${kids}명\n• 옵션: 자쿠지(${jac}), 바비큐(${bbq})\n• 예상 합계: ${total.toLocaleString()}원\n• 예약자: ${name} (${phone})`;
 }
 
 function update() {
   const info = calcPrice(checkinEl.value || today.toISOString().slice(0, 10));
-  const p101 = info.price;
-  const p102 = Math.max(MIN_RATE, info.price - 10000);
-  document.getElementById('p101').textContent = p101.toLocaleString() + '원';
-  document.getElementById('p102').textContent = p102.toLocaleString() + '원';
+  const priceBbq = info.price;
+  const pricePool = Math.max(MIN_RATE, info.price - 10000);
+  document.getElementById('price-bbq').textContent = priceBbq.toLocaleString() + '원';
+  document.getElementById('price-pool').textContent = pricePool.toLocaleString() + '원';
 
-  const roomPrice = selectedRoom === '101' ? p101 : p102;
+  const roomPrice = selectedRoom === 'bbq' ? priceBbq : pricePool;
   const adults = Number(document.getElementById('adults').value);
   const kids = Number(document.getElementById('kids').value);
   const extraAdult = Math.max(0, adults - 2) * 20000;
