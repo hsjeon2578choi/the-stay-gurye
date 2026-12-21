@@ -518,35 +518,35 @@ footer {
   </section>
 
   <h2 class="section-title">객실 소개</h2>
-  <p class="section-lead">복층형 스파 객실 2실을 운영합니다. 실제 객실 내부 모습은 아래 ‘객실 내부 &amp; 복층 공간’ 갤러리에서 자세히 보실 수 있어요.</p>
+  <p class="section-lead">복층형 프라이빗 스파 객실 3실(101호·102호·103호)을 운영합니다. 실제 객실 내부 모습은 아래 ‘객실 내부 &amp; 복층 공간’ 갤러리에서 자세히 보실 수 있어요.</p>
   <section class="room-cards" aria-label="더 머물다 펜션 객실 소개">
     <article class="room-card">
       <a class="room-card-media" href="./assets/room-bedroom-high.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-bedroom-high.jpg" alt="높은 박공 천장과 에디슨 펜던트 조명, 레이스 커튼과 네이비 암막 커튼, 화이트 침구 침대가 있는 복층 객실 침실" width="1036" height="1406" loading="lazy">
+        <img src="./assets/room-bedroom-high.jpg" alt="높은 박공 천장과 에디슨 펜던트 조명, 레이스 커튼과 네이비 암막 커튼, 화이트 침구 침대가 있는 101호 객실 침실" width="1036" height="1406" loading="lazy">
       </a>
       <div class="room-card-body">
         <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
-        <h3>복층 스파 객실 · 개별 바비큐</h3>
-        <p>침실과 복층, 실내 자쿠지를 갖추고 개별 바비큐를 함께 즐길 수 있는 복층형 객실입니다.</p>
+        <h3>101호 · 수영장 인접</h3>
+        <p>침실과 복층, 실내 자쿠지를 갖추고 야외 수영장과 가까운 101호 객실입니다.</p>
         <ul class="room-card-tags">
           <li>침실 + 복층</li>
           <li>실내 자쿠지</li>
-          <li>개별 바비큐</li>
+          <li>수영장 인접</li>
         </ul>
       </div>
     </article>
     <article class="room-card">
       <a class="room-card-media" href="./assets/room-duplex.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-duplex.jpg" alt="복층 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 복층 객실 전체 모습" loading="lazy">
+        <img src="./assets/room-duplex.jpg" alt="복층 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 103호 복층 객실 전체 모습" loading="lazy">
       </a>
       <div class="room-card-body">
         <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
-        <h3>복층 스파 객실 · 수영장 인접</h3>
-        <p>침실과 복층, 실내 자쿠지를 갖추고 야외 수영장과 가까운 복층형 객실입니다.</p>
+        <h3>103호 · 복층 스파</h3>
+        <p>침실과 복층, 실내 자쿠지를 갖추고 개별 바비큐를 함께 즐길 수 있는 103호 복층형 객실입니다.</p>
         <ul class="room-card-tags">
           <li>침실 + 복층</li>
           <li>실내 자쿠지</li>
-          <li>수영장 인접</li>
+          <li>개별 바비큐</li>
         </ul>
       </div>
     </article>
@@ -643,19 +643,19 @@ footer {
 
       <div class="field">
         <label>객실 선택 (복층형 · 기준 2인 / 최대 4인)</label>
-        <button type="button" class="room-btn" data-room="bbq" aria-pressed="true">
+        <button type="button" class="room-btn" data-room="101" aria-pressed="false">
           <div>
-            <strong>복층 스파 객실 · 개별 바비큐</strong><br>
-            <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 실내 자쿠지 · 개별 바비큐</span>
-          </div>
-          <span class="room-price" id="price-bbq">-</span>
-        </button>
-        <button type="button" class="room-btn" data-room="pool" aria-pressed="false">
-          <div>
-            <strong>복층 스파 객실 · 수영장 인접</strong><br>
+            <strong>101호 · 수영장 인접</strong><br>
             <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 실내 자쿠지 · 수영장 인접</span>
           </div>
-          <span class="room-price" id="price-pool">-</span>
+          <span class="room-price" id="price-101">-</span>
+        </button>
+        <button type="button" class="room-btn" data-room="103" aria-pressed="true">
+          <div>
+            <strong>103호 · 복층 스파</strong><br>
+            <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 실내 자쿠지 · 개별 바비큐</span>
+          </div>
+          <span class="room-price" id="price-103">-</span>
         </button>
       </div>
 
@@ -735,35 +735,55 @@ footer {
 </footer>
 
 <script>
-const BASE_RATE = 150000;
-const MIN_RATE = 110000;
-const PEAK_BONUS = 1.0; // 성수기/주말 할증 +100% 반영
+const BASE_RATE = 140000;       // 비수기 평일 1박 기준 요금
+const MIN_RATE = 110000;        // 최저 요금
+const WEEKEND_SURCHARGE = 80000; // 금·토요일 주말 할증 (+8만원)
 
 function calcPrice(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
   const m = d.getMonth() + 1;
+  const day = d.getDate();
   const dow = d.getDay();
   const isWeekend = dow === 5 || dow === 6;
 
-  let seasonMult = 0.95;
-  let seasonName = '평일 비수기';
-  if (m === 3) { seasonMult = 1.45; seasonName = '봄꽃 성수기'; }
-  else if (m === 7 || m === 8) { seasonMult = 1.40; seasonName = '여름 성수기'; }
-  else if (m === 10 || m === 11) { seasonMult = 1.30; seasonName = '단풍 시즌'; }
-  else if (m === 4 || m === 5 || m === 9) { seasonMult = 1.10; seasonName = '여행 시즌'; }
+  // 크리스마스 · 연말 성수기 (12/24~27, 12/31): 평일 250,000원 / 금·토 280,000원
+  if (m === 12 && ((day >= 24 && day <= 27) || day === 31)) {
+    return {
+      price: Math.max(MIN_RATE, isWeekend ? 280000 : 250000),
+      label: isWeekend ? '크리스마스 · 연말 성수기 · 주말' : '크리스마스 · 연말 성수기'
+    };
+  }
 
-  if (isWeekend) seasonMult += PEAK_BONUS * 0.45;
-  const raw = Math.round((BASE_RATE * seasonMult) / 10000) * 10000;
-  return { price: Math.max(MIN_RATE, raw), label: isWeekend ? seasonName + ' · 주말' : seasonName };
+  if (isWeekend) {
+    // 금·토요일: 일반 주말 220,000원 / 성수기·단풍 주말 최대 280,000원
+    if (m === 3) return { price: Math.max(MIN_RATE, 280000), label: '봄꽃 성수기 · 주말' };
+    if (m === 7 || m === 8) return { price: Math.max(MIN_RATE, 280000), label: '여름 성수기 · 주말' };
+    if (m === 10 || m === 11) return { price: Math.max(MIN_RATE, 250000), label: '단풍 시즌 · 주말' };
+    return { price: Math.max(MIN_RATE, BASE_RATE + WEEKEND_SURCHARGE), label: '비수기 · 주말' };
+  }
+
+  // 평일: 성수기 250,000원 / 단풍 시즌 190,000원 / 비수기 140,000원
+  if (m === 3) return { price: Math.max(MIN_RATE, 250000), label: '봄꽃 성수기' };
+  if (m === 7 || m === 8) return { price: Math.max(MIN_RATE, 250000), label: '여름 성수기' };
+  if (m === 10 || m === 11) return { price: Math.max(MIN_RATE, 190000), label: '단풍 시즌' };
+  return { price: Math.max(MIN_RATE, BASE_RATE), label: '비수기 · 평일' };
+}
+
+function toDateStr(d) {
+  const y = d.getFullYear();
+  const mo = String(d.getMonth() + 1).padStart(2, '0');
+  const da = String(d.getDate()).padStart(2, '0');
+  return `${y}-${mo}-${da}`;
 }
 
 const checkinEl = document.getElementById('checkin');
 const today = new Date();
 today.setDate(today.getDate() + 3);
-checkinEl.value = today.toISOString().slice(0, 10);
+const DEFAULT_CHECKIN = toDateStr(today);
+checkinEl.value = DEFAULT_CHECKIN;
 
-let selectedRoom = 'bbq';
-const ROOM_LABELS = { bbq: '복층 스파 객실 · 개별 바비큐', pool: '복층 스파 객실 · 수영장 인접' };
+let selectedRoom = '103';
+const ROOM_LABELS = { '101': '101호 · 수영장 인접', '103': '103호 · 복층 스파' };
 
 function buildMessage(total, info) {
   const name = document.getElementById('guest-name').value.trim() || '미입력';
@@ -776,13 +796,13 @@ function buildMessage(total, info) {
 }
 
 function update() {
-  const info = calcPrice(checkinEl.value || today.toISOString().slice(0, 10));
-  const priceBbq = info.price;
-  const pricePool = Math.max(MIN_RATE, info.price - 10000);
-  document.getElementById('price-bbq').textContent = priceBbq.toLocaleString() + '원';
-  document.getElementById('price-pool').textContent = pricePool.toLocaleString() + '원';
+  const info = calcPrice(checkinEl.value || DEFAULT_CHECKIN);
+  const price101 = Math.max(MIN_RATE, info.price);
+  const price103 = Math.max(MIN_RATE, info.price);
+  document.getElementById('price-101').textContent = price101.toLocaleString() + '원';
+  document.getElementById('price-103').textContent = price103.toLocaleString() + '원';
 
-  const roomPrice = selectedRoom === 'bbq' ? priceBbq : pricePool;
+  const roomPrice = selectedRoom === '101' ? price101 : price103;
   const adults = Number(document.getElementById('adults').value);
   const kids = Number(document.getElementById('kids').value);
   const extraAdult = Math.max(0, adults - 2) * 20000;
