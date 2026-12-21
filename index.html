@@ -178,6 +178,8 @@ a { color: inherit; text-decoration: none; }
   .gallery--exterior { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 .gallery--exterior .gallery-item img { aspect-ratio: 4 / 3; }
+.gallery--exterior .gallery-item--wide { grid-column: span 2; }
+.gallery--exterior .gallery-item--wide img { aspect-ratio: 16 / 9; }
 
 .container {
   max-width: 960px;
@@ -425,7 +427,7 @@ footer {
   <h2 class="section-title">외관 &amp; 테라스</h2>
   <p class="section-lead">하얀 유리 온실과 감성 조명, 탁 트인 산 전망과 야외 테라스가 어우러진 더 머물다의 외부 공간입니다.</p>
   <section class="gallery gallery--exterior" aria-label="더 머물다 펜션 외관 및 테라스 사진 갤러리">
-    <figure class="gallery-item">
+    <figure class="gallery-item gallery-item--wide">
       <a href="./assets/ext-terrace.jpg" target="_blank" rel="noopener">
         <img src="./assets/ext-terrace.jpg" alt="선베드와 야외 테이블, 차양이 있는 테라스와 뒤편 글라스하우스·자쿠지가 보이는 더 머물다 펜션 외부" width="2048" height="1495" loading="lazy">
       </a>
@@ -436,6 +438,12 @@ footer {
         <img src="./assets/ext-glasshouse.jpg" alt="파란 하늘 아래 하얀 프레임과 유리벽이 돋보이는 더 머물다 펜션 글라스하우스 외관과 계단" width="1037" height="1061" loading="lazy">
       </a>
       <figcaption><strong>화이트 글라스하우스</strong>파란 하늘 아래 하얀 프레임의 유리 온실 외관과 계단</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/ext-daybed.jpg" target="_blank" rel="noopener">
+        <img src="./assets/ext-daybed.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 쿠션" width="1074" height="1422" loading="lazy">
+      </a>
+      <figcaption><strong>라탄 캐노피 데이베드</strong>산 전망을 바라보며 누워 쉴 수 있는 야외 데이베드</figcaption>
     </figure>
     <figure class="gallery-item">
       <a href="./assets/ext-mountain-sky.jpg" target="_blank" rel="noopener">
