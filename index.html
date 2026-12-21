@@ -686,13 +686,14 @@ footer {
       <div class="field">
         <label>이용 옵션</label>
         <label class="check-row">
-          <span>🛁 실내 자쿠지 + 입욕제 (30,000원)</span>
+          <span id="jacuzzi-label">🛁 실내 자쿠지 + 입욕제 (동절기 12~2월 50,000원 / 그 외 30,000원)</span>
           <input type="checkbox" id="opt-jacuzzi" checked>
         </label>
         <label class="check-row">
           <span>🔥 숯불 바비큐 세트 · 숯/그릴 (20,000원)</span>
           <input type="checkbox" id="opt-bbq">
         </label>
+        <p class="notice">🛁 자쿠지 이용료는 동절기(12~2월) 50,000원 / 그 외 기간 30,000원이며, 체크인 날짜 기준으로 자동 반영됩니다.</p>
       </div>
     </div>
 
@@ -744,6 +745,13 @@ footer {
 const BASE_RATE = 140000;       // 비수기 평일 1박 기준 요금
 const MIN_RATE = 110000;        // 최저 요금
 const WEEKEND_SURCHARGE = 80000; // 금·토요일 주말 할증 (+8만원)
+const JACUZZI_WINTER_FEE = 50000; // 동절기(12~2월) 자쿠지 이용 요금
+const JACUZZI_FEE = 30000;        // 그 외 기간 자쿠지 이용 요금
+
+function isWinterMonth(dateStr) {
+  const m = new Date(dateStr + 'T00:00:00').getMonth() + 1;
+  return m === 12 || m === 1 || m === 2;
+}
 
 function calcPrice(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
@@ -804,13 +812,23 @@ function buildMessage(total, info) {
   const phone = document.getElementById('guest-phone').value.trim() || '미입력';
   const adults = document.getElementById('adults').value;
   const kids = document.getElementById('kids').value;
-  const jac = document.getElementById('opt-jacuzzi').checked ? '이용' : '미이용';
+  const jacFee = isWinterMonth(checkinEl.value || DEFAULT_CHECKIN) ? JACUZZI_WINTER_FEE : JACUZZI_FEE;
+  const jac = document.getElementById('opt-jacuzzi').checked ? `이용 (${jacFee.toLocaleString()}원)` : '미이용';
   const bbq = document.getElementById('opt-bbq').checked ? '이용' : '미이용';
   return `[더 머물다 펜션 예약 문의]\n• 체크인: ${checkinEl.value} (1박)\n• 객실: ${ROOM_LABELS[selectedRoom]}\n• 인원: 성인 ${adults}명, 아동 ${kids}명\n• 옵션: 자쿠지(${jac}), 바비큐(${bbq})\n• 예상 합계: ${total.toLocaleString()}원\n• 예약자: ${name} (${phone})`;
 }
 
 function update() {
-  const info = calcPrice(checkinEl.value || DEFAULT_CHECKIN);
+  const checkinStr = checkinEl.value || DEFAULT_CHECKIN;
+  const info = calcPrice(checkinStr);
+  const isWinter = isWinterMonth(checkinStr);
+  const jacuzziFee = isWinter ? JACUZZI_WINTER_FEE : JACUZZI_FEE;
+  const jacuzziLabel = document.getElementById('jacuzzi-label');
+  if (jacuzziLabel) {
+    jacuzziLabel.textContent = isWinter
+      ? '🛁 실내 자쿠지 + 입욕제 (50,000원 · 동절기 12~2월)'
+      : '🛁 실내 자쿠지 + 입욕제 (30,000원)';
+  }
   const price101 = Math.max(MIN_RATE, info.price);
   const price103 = Math.max(MIN_RATE, info.price);
   document.getElementById('price-101').textContent = price101.toLocaleString() + '원';
@@ -821,14 +839,14 @@ function update() {
   const kids = Number(document.getElementById('kids').value);
   const extraAdult = Math.max(0, adults - 2) * 20000;
   const extraKid = kids * 10000;
-  const jac = document.getElementById('opt-jacuzzi').checked ? 30000 : 0;
+  const jac = document.getElementById('opt-jacuzzi').checked ? jacuzziFee : 0;
   const bbq = document.getElementById('opt-bbq').checked ? 20000 : 0;
   const total = roomPrice + extraAdult + extraKid + jac + bbq;
 
   document.getElementById('summary').innerHTML = `
     <div class="sum-line"><span>객실 요금 (${info.label})</span><strong>${roomPrice.toLocaleString()}원</strong></div>
     <div class="sum-line"><span>인원 추가</span><strong>${(extraAdult + extraKid).toLocaleString()}원</strong></div>
-    <div class="sum-line"><span>자쿠지·입욕제</span><strong>${jac.toLocaleString()}원</strong></div>
+    <div class="sum-line"><span>자쿠지·입욕제${isWinter ? ' (동절기 12~2월)' : ''}</span><strong>${jac.toLocaleString()}원</strong></div>
     <div class="sum-line"><span>숯불 바비큐</span><strong>${bbq.toLocaleString()}원</strong></div>
     <div class="sum-total"><span>예상 총액</span><span>${total.toLocaleString()}원</span></div>
   `;
