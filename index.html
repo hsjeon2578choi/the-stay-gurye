@@ -760,6 +760,14 @@ function calcPrice(dateStr) {
     };
   }
 
+  // 새해 연휴 성수기 (1/1~2): 평일 250,000원 / 금·토 280,000원
+  if (m === 1 && (day === 1 || day === 2)) {
+    return {
+      price: Math.max(MIN_RATE, isWeekend ? 280000 : 250000),
+      label: isWeekend ? '새해 연휴 성수기 · 주말' : '새해 연휴 성수기'
+    };
+  }
+
   if (isWeekend) {
     // 금·토요일: 일반 주말 220,000원 / 성수기·단풍 주말 최대 280,000원
     if (m === 3) return { price: Math.max(MIN_RATE, 280000), label: '봄꽃 성수기 · 주말' };
