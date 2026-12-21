@@ -12,6 +12,10 @@
 <meta property="og:description" content="전남 구례군 구례읍 섬진강로 286-42 더 머물다 펜션. KTX 구례구역 차량 8분, 사계절 실내 온수 자쿠지, 하절기 야외수영장, 구례읍내 5분 거리. 실시간 요금 확인 및 직통 예약 문의.">
 <meta property="og:url" content="https://hsjeon2578choi.github.io/the-stay-gurye/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hsjeon2578choi.github.io/the-stay-gurye/assets/jacuzzi-main.jpg">
+<meta property="og:image:width" content="1074">
+<meta property="og:image:height" content="1041">
+<meta property="og:image:alt" content="더 머물다 펜션 프라이빗 야외 자쿠지와 산 전망">
 <meta name="naver-site-verification" content="ba4d61f71d924e0aa1dbf5e00865713a04ea6a3a" />
 <script type="application/ld+json">
 {
@@ -98,6 +102,82 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.86rem;
   font-weight: 600;
 }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
+}
+.hero-media {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+  background: #142a21;
+}
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section-lead {
+  margin: -6px 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 36px;
+}
+@media (min-width: 760px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+.gallery-item {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gallery-item a { display: block; }
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+.gallery-item a:hover img,
+.gallery-item a:focus-visible img { transform: scale(1.03); }
+.gallery-item figcaption {
+  padding: 10px 12px 11px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.gallery-item figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.gallery--exterior { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 760px) {
+  .gallery--exterior { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+.gallery--exterior .gallery-item img { aspect-ratio: 4 / 3; }
 
 .container {
   max-width: 960px;
@@ -294,20 +374,83 @@ footer {
 <body>
 
 <header class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">전남 구례군 구례읍 섬진강로 286-42</span>
-    <h1>조용한 휴식과 프라이빗 자쿠지,<br>더 머물다 펜션</h1>
-    <p>KTX 구례구역에서 차로 8분. 지리산과 섬진강이 만나는 구례읍 초입에서 사계절 온수 자쿠지와 여름 야외수영장을 여유롭게 누려보세요.</p>
-    <div class="badges">
-      <span class="badge">🚄 구례구역 차량 8분</span>
-      <span class="badge">🛁 사계절 실내 자쿠지</span>
-      <span class="badge">🏊 하절기 야외수영장</span>
-      <span class="badge">🍲 구례읍 상권·맛집 5분</span>
+  <div class="hero-inner hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">전남 구례군 구례읍 섬진강로 286-42</span>
+      <h1>조용한 휴식과 프라이빗 자쿠지,<br>더 머물다 펜션</h1>
+      <p>KTX 구례구역에서 차로 8분. 지리산과 섬진강이 만나는 구례읍 초입에서 사계절 온수 자쿠지와 여름 야외수영장을 여유롭게 누려보세요.</p>
+      <div class="badges">
+        <span class="badge">🚄 구례구역 차량 8분</span>
+        <span class="badge">🛁 사계절 실내 자쿠지</span>
+        <span class="badge">🏊 하절기 야외수영장</span>
+        <span class="badge">🍲 구례읍 상권·맛집 5분</span>
+      </div>
     </div>
+    <figure class="hero-media">
+      <img src="./assets/jacuzzi-main.jpg" alt="더 머물다 펜션 프라이빗 야외 자쿠지와 산 전망" width="1074" height="1041" fetchpriority="high">
+    </figure>
   </div>
 </header>
 
 <main class="container">
+  <h2 class="section-title">프라이빗 자쿠지 &amp; 무드</h2>
+  <p class="section-lead">실제 촬영한 더 머물다의 자쿠지 공간입니다. 청자 타일과 대나무 가림막, 따뜻한 온수와 스파 소품이 어우러진 프라이빗한 휴식을 만나보세요.</p>
+  <section class="gallery" aria-label="더 머물다 펜션 프라이빗 자쿠지 사진 갤러리">
+    <figure class="gallery-item">
+      <a href="./assets/jacuzzi-full.jpg" target="_blank" rel="noopener">
+        <img src="./assets/jacuzzi-full.jpg" alt="물을 채운 프라이빗 자쿠지와 대나무 가림막, 수건과 발매트" width="1024" height="1059" loading="lazy">
+      </a>
+      <figcaption><strong>프라이빗 자쿠지</strong>대나무 가림막으로 둘러싸인 아늑한 자쿠지 공간</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/jacuzzi-water.jpg" target="_blank" rel="noopener">
+        <img src="./assets/jacuzzi-water.jpg" alt="따뜻한 물이 담긴 자쿠지 옆 와인잔과 캔들 랜턴, 수건" width="1051" height="1058" loading="lazy">
+      </a>
+      <figcaption><strong>온수 자쿠지 &amp; 무드</strong>물을 채우고 와인 한 잔, 캔들 하나로 완성되는 휴식</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/jacuzzi-mood.jpg" target="_blank" rel="noopener">
+        <img src="./assets/jacuzzi-mood.jpg" alt="자쿠지 옆 스파클링 와인잔, 캔들 랜턴, 유리 입욕제 용기" width="1048" height="1079" loading="lazy">
+      </a>
+      <figcaption><strong>스파 무드 소품</strong>와인잔과 캔들 랜턴, 유리 입욕제 용기가 놓인 트레이</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/jacuzzi-amenity.jpg" target="_blank" rel="noopener">
+        <img src="./assets/jacuzzi-amenity.jpg" alt="레이스 트레이 위 유리 용기에 담긴 입욕제와 배쓰 어메니티" width="1075" height="1858" loading="lazy">
+      </a>
+      <figcaption><strong>입욕제 어메니티</strong>레이스 트레이에 담긴 감성 가득한 입욕 소품</figcaption>
+    </figure>
+  </section>
+
+  <h2 class="section-title">외관 &amp; 테라스</h2>
+  <p class="section-lead">하얀 유리 온실과 감성 조명, 탁 트인 산 전망과 야외 테라스가 어우러진 더 머물다의 외부 공간입니다.</p>
+  <section class="gallery gallery--exterior" aria-label="더 머물다 펜션 외관 및 테라스 사진 갤러리">
+    <figure class="gallery-item">
+      <a href="./assets/ext-terrace.jpg" target="_blank" rel="noopener">
+        <img src="./assets/ext-terrace.jpg" alt="선베드와 야외 테이블, 차양이 있는 테라스와 뒤편 글라스하우스·자쿠지가 보이는 더 머물다 펜션 외부" width="2048" height="1495" loading="lazy">
+      </a>
+      <figcaption><strong>야외 테라스 &amp; 선베드</strong>선베드와 야외 테이블, 차양 아래로 자쿠지와 글라스하우스가 보이는 테라스</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/ext-glasshouse.jpg" target="_blank" rel="noopener">
+        <img src="./assets/ext-glasshouse.jpg" alt="파란 하늘 아래 하얀 프레임과 유리벽이 돋보이는 더 머물다 펜션 글라스하우스 외관과 계단" width="1037" height="1061" loading="lazy">
+      </a>
+      <figcaption><strong>화이트 글라스하우스</strong>파란 하늘 아래 하얀 프레임의 유리 온실 외관과 계단</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/ext-mountain-sky.jpg" target="_blank" rel="noopener">
+        <img src="./assets/ext-mountain-sky.jpg" alt="유리 온실 프레임 너머로 보이는 초록 산등성이와 흰 구름이 있는 하늘, 파라솔" width="1079" height="1404" loading="lazy">
+      </a>
+      <figcaption><strong>산 전망 &amp; 하늘</strong>유리 온실 프레임 너머로 펼쳐진 초록 산등성이와 여름 하늘</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <a href="./assets/ext-night-lights.jpg" target="_blank" rel="noopener">
+        <img src="./assets/ext-night-lights.jpg" alt="해 질 녘 따뜻한 펜던트 조명이 켜진 더 머물다 펜션 글라스하우스 천장과 복층 난간" width="2048" height="1528" loading="lazy">
+      </a>
+      <figcaption><strong>야간 무드 &amp; 펜던트 조명</strong>해 질 녘 유리 천장에 따뜻한 불빛이 번지는 온실 내부</figcaption>
+    </figure>
+  </section>
+
   <h2 class="section-title">더 머물다만의 매력</h2>
   <section class="features">
     <div class="feat-card">
