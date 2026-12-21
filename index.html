@@ -362,18 +362,24 @@ input[type="date"], input[type="text"], input[type="tel"], select {
 .sum-line {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
   font-size: 0.94rem;
   margin-bottom: 6px;
 }
+.sum-line strong { white-space: nowrap; flex-shrink: 0; }
 .sum-total {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
   font-size: 1.18rem;
   font-weight: 800;
   padding-top: 10px;
   margin-top: 10px;
   border-top: 1px solid var(--line);
 }
+.sum-total span:last-child { white-space: nowrap; flex-shrink: 0; }
 
 .btn {
   display: flex;
