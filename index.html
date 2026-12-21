@@ -154,6 +154,7 @@ a { color: inherit; text-decoration: none; }
 .gallery-item img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   transition: transform 0.25s ease;
@@ -180,6 +181,7 @@ a { color: inherit; text-decoration: none; }
 .gallery--exterior .gallery-item img { aspect-ratio: 4 / 3; }
 .gallery--exterior .gallery-item--wide { grid-column: span 2; }
 .gallery--exterior .gallery-item--wide img { aspect-ratio: 16 / 9; }
+.gallery--exterior .gallery-item--daybed img { object-position: center 75%; }
 
 .container {
   max-width: 960px;
@@ -439,7 +441,7 @@ footer {
       </a>
       <figcaption><strong>화이트 글라스하우스</strong>파란 하늘 아래 하얀 프레임의 유리 온실 외관과 계단</figcaption>
     </figure>
-    <figure class="gallery-item">
+    <figure class="gallery-item gallery-item--daybed">
       <a href="./assets/ext-daybed.jpg" target="_blank" rel="noopener">
         <img src="./assets/ext-daybed.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 쿠션" width="1074" height="1422" loading="lazy">
       </a>
