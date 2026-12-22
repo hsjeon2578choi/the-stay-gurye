@@ -194,7 +194,12 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 36px;
 }
 @media (min-width: 760px) {
-  .room-cards { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .room-cards { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+}
+@media (min-width: 760px) and (max-width: 859px) {
+  .room-cards { gap: 14px; }
+  .room-card-body { padding: 16px 15px 18px; }
+  .room-card-body h3 { font-size: 1.04rem; }
 }
 .room-card {
   background: var(--surface);
@@ -542,6 +547,21 @@ footer {
       </div>
     </article>
     <article class="room-card">
+      <a class="room-card-media" href="./assets/room-102.jpg" target="_blank" rel="noopener">
+        <img src="./assets/room-102.jpg" alt="높은 천장과 2층 복층 난간, 철제 계단, 유니언잭 냉장고와 간이 주방, 라운지 체어와 침대가 보이는 102호 복층 객실" width="1060" height="800" loading="lazy">
+      </a>
+      <div class="room-card-body">
+        <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
+        <h3>102호 · 프라이빗 복층 스파</h3>
+        <p>침실과 복층 라운지, 사계절 실외 자쿠지를 갖춘 프라이빗 복층 스파 102호 객실입니다.</p>
+        <ul class="room-card-tags">
+          <li>침실 + 복층</li>
+          <li>사계절 실외 자쿠지</li>
+          <li>프라이빗 스파</li>
+        </ul>
+      </div>
+    </article>
+    <article class="room-card">
       <a class="room-card-media" href="./assets/room-duplex.jpg" target="_blank" rel="noopener">
         <img src="./assets/room-duplex.jpg" alt="복층 계단과 철제 난간, 2층 다락, 다이닝 테이블, 간이 주방, 침대가 보이는 103호 복층 객실 전체 모습" loading="lazy">
       </a>
@@ -616,6 +636,12 @@ footer {
       <figcaption><strong>복층 전체 구조</strong>복층 계단과 2층 난간, 다이닝 테이블, 주방, 침실이 한눈에 보이는 객실 전체 뷰</figcaption>
     </figure>
     <figure class="gallery-item">
+      <a href="./assets/room-102.jpg" target="_blank" rel="noopener">
+        <img src="./assets/room-102.jpg" alt="높은 천장과 2층 복층 난간, 철제 계단, 유니언잭 냉장고와 간이 주방, 라운지 체어와 침대가 보이는 102호 복층 객실" width="1060" height="800" loading="lazy">
+      </a>
+      <figcaption><strong>102호 복층 객실</strong>높은 천장과 2층 복층 라운지, 유니언잭 포인트 주방, 라운지 체어가 한눈에 보이는 102호 객실</figcaption>
+    </figure>
+    <figure class="gallery-item">
       <a href="./assets/room-loft-bed.jpg" target="_blank" rel="noopener">
         <img src="./assets/room-loft-bed.jpg" alt="경사진 천장 아래 초록 잎 창문과 함께 놓인 복층 2층 침구와 투칸 쿠션 그린 라운지 체어" width="1080" height="1063" loading="lazy">
       </a>
@@ -655,6 +681,13 @@ footer {
             <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 사계절 실외 자쿠지 · 수영장 인접</span>
           </div>
           <span class="room-price" id="price-101">-</span>
+        </button>
+        <button type="button" class="room-btn" data-room="102" aria-pressed="false">
+          <div>
+            <strong>102호 · 프라이빗 복층 스파</strong><br>
+            <span style="font-size:0.84rem;color:var(--muted)">침실+복층 · 사계절 실외 자쿠지 · 프라이빗 스파</span>
+          </div>
+          <span class="room-price" id="price-102">-</span>
         </button>
         <button type="button" class="room-btn" data-room="103" aria-pressed="true">
           <div>
@@ -805,7 +838,7 @@ const DEFAULT_CHECKIN = toDateStr(today);
 checkinEl.value = DEFAULT_CHECKIN;
 
 let selectedRoom = '103';
-const ROOM_LABELS = { '101': '101호 · 수영장 인접', '103': '103호 · 복층 스파' };
+const ROOM_LABELS = { '101': '101호 · 수영장 인접', '102': '102호 · 프라이빗 복층 스파', '103': '103호 · 복층 스파' };
 
 function buildMessage(total, info) {
   const name = document.getElementById('guest-name').value.trim() || '미입력';
@@ -830,11 +863,13 @@ function update() {
       : '🛁 실외 자쿠지 + 입욕제 (30,000원)';
   }
   const price101 = Math.max(MIN_RATE, info.price);
+  const price102 = Math.max(MIN_RATE, info.price);
   const price103 = Math.max(MIN_RATE, info.price);
   document.getElementById('price-101').textContent = price101.toLocaleString() + '원';
+  document.getElementById('price-102').textContent = price102.toLocaleString() + '원';
   document.getElementById('price-103').textContent = price103.toLocaleString() + '원';
 
-  const roomPrice = selectedRoom === '101' ? price101 : price103;
+  const roomPrice = selectedRoom === '101' ? price101 : selectedRoom === '102' ? price102 : price103;
   const adults = Number(document.getElementById('adults').value);
   const kids = Number(document.getElementById('kids').value);
   const extraAdult = Math.max(0, adults - 2) * 20000;
