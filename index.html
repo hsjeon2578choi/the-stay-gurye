@@ -422,6 +422,36 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   margin-top: 8px;
 }
 
+.promo {
+  background: #fdf6ee;
+  border: 1px solid #ecd3b8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.promo strong {
+  display: block;
+  font-size: 0.96rem;
+  margin: 6px 0 2px;
+}
+.promo-note {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.promo-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.sum-discount strong { color: var(--accent); }
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -682,9 +712,33 @@ footer {
   <h2 class="section-title">실시간 요금 확인 및 예약 신청</h2>
   <section class="booking-grid">
     <div class="card">
+      <div class="promo">
+        <span class="promo-badge">❄️ 겨울 이벤트</span>
+        <strong>동절기 평일 실외 자쿠지 2만 원 할인 (50,000원 → 30,000원)</strong>
+        <span class="promo-note">12~2월 일~목 체크인 비성수기 평일 기준 · 금·토 및 성수기(12/24~27, 12/31, 1/1~2)는 50,000원</span>
+      </div>
+      <div class="promo">
+        <span class="promo-badge">🎁 연박 할인</span>
+        <strong>2박 이상 연박 시 객실 요금 10% 할인</strong>
+        <span class="promo-note">객실 요금에만 10% 할인 적용 (실외 자쿠지·바비큐 요금 제외)</span>
+      </div>
+
       <div class="field">
-        <label for="checkin">체크인 날짜 (1박 기준 · 시즌/주말 요금 자동 반영)</label>
+        <label for="checkin">체크인 날짜 (시즌/주말 요금 자동 반영)</label>
         <input type="date" id="checkin">
+      </div>
+
+      <div class="field">
+        <label for="nights">숙박 일수 (2박 이상 연박 시 객실 요금 10% 할인)</label>
+        <select id="nights">
+          <option value="1" selected>1박 (기본)</option>
+          <option value="2">2박 · 연박 10% 할인</option>
+          <option value="3">3박 · 연박 10% 할인</option>
+          <option value="4">4박 · 연박 10% 할인</option>
+          <option value="5">5박 · 연박 10% 할인</option>
+          <option value="6">6박 · 연박 10% 할인</option>
+          <option value="7">7박 · 연박 10% 할인</option>
+        </select>
       </div>
 
       <div class="field">
@@ -740,7 +794,7 @@ footer {
           <span>🔥 숯불 바비큐 세트 · 숯/그릴 (20,000원)</span>
           <input type="checkbox" id="opt-bbq">
         </label>
-        <p class="notice">🛁 실외 자쿠지 이용료는 동절기(12~2월) 50,000원 / 그 외 기간 30,000원이며, 체크인 날짜 기준으로 자동 반영됩니다.</p>
+        <p class="notice">🛁 실외 자쿠지 이용료는 동절기(12~2월) 평일 50,000원 → 30,000원(겨울 이벤트 2만 원 할인), 금·토 및 성수기는 50,000원, 그 외 기간은 30,000원이며 체크인 날짜 기준으로 자동 반영됩니다. 🎁 2박 이상 연박 시 객실 요금에서 10%가 자동 할인됩니다.</p>
       </div>
     </div>
 
@@ -792,12 +846,51 @@ footer {
 const BASE_RATE = 140000;       // 비수기 평일 1박 기준 요금
 const MIN_RATE = 140000;        // 최저 요금
 const WEEKEND_SURCHARGE = 80000; // 금·토요일 주말 할증 (+8만원)
-const JACUZZI_WINTER_FEE = 50000; // 동절기(12~2월) 실외 자쿠지 이용 요금
+const JACUZZI_WINTER_FEE = 50000; // 동절기(12~2월) 실외 자쿠지 이용 요금 (금·토·성수기)
 const JACUZZI_FEE = 30000;        // 그 외 기간 실외 자쿠지 이용 요금
+const JACUZZI_WINTER_WEEKDAY_EVENT_FEE = 30000; // 겨울 이벤트: 동절기 평일 50,000원 → 30,000원
+const JACUZZI_WINTER_EVENT_DISCOUNT = 20000;     // 겨울 이벤트 할인액 (-20,000원)
+const LONG_STAY_MIN_NIGHTS = 2;   // 연박 할인 최소 숙박 일수
+const LONG_STAY_DISCOUNT_RATE = 0.10; // 2박 이상 연박 객실 요금 10% 할인
 
 function isWinterMonth(dateStr) {
   const m = new Date(dateStr + 'T00:00:00').getMonth() + 1;
   return m === 12 || m === 1 || m === 2;
+}
+
+function isPeakDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  // 크리스마스 · 연말 성수기 (12/24~27, 12/31), 새해 연휴 성수기 (1/1~2)
+  return (m === 12 && ((day >= 24 && day <= 27) || day === 31)) ||
+         (m === 1 && (day === 1 || day === 2));
+}
+
+// 겨울 이벤트: 12~2월 일~목 체크인 비성수기 평일
+function isWinterRegularWeekday(dateStr) {
+  const dow = new Date(dateStr + 'T00:00:00').getDay(); // 0=일 ... 4=목, 5=금, 6=토
+  return isWinterMonth(dateStr) && dow >= 0 && dow <= 4 && !isPeakDate(dateStr);
+}
+
+function getJacuzziInfo(dateStr) {
+  if (isWinterMonth(dateStr)) {
+    if (isWinterRegularWeekday(dateStr)) {
+      return {
+        fee: JACUZZI_WINTER_WEEKDAY_EVENT_FEE,
+        eventDiscount: JACUZZI_WINTER_EVENT_DISCOUNT,
+        label: '실외 자쿠지·입욕제 (50,000원 → 30,000원 · 겨울 이벤트 -20,000원)',
+        sms: '겨울 이벤트 평일 자쿠지 2만 원 할인 적용'
+      };
+    }
+    return {
+      fee: JACUZZI_WINTER_FEE,
+      eventDiscount: 0,
+      label: '실외 자쿠지·입욕제 (동절기 12~2월 50,000원)',
+      sms: '동절기 50,000원'
+    };
+  }
+  return { fee: JACUZZI_FEE, eventDiscount: 0, label: '실외 자쿠지·입욕제', sms: '' };
 }
 
 function calcPrice(dateStr) {
@@ -854,27 +947,48 @@ checkinEl.value = DEFAULT_CHECKIN;
 let selectedRoom = '103';
 const ROOM_LABELS = { '101': '101호 · 수영장 인접', '102': '102호 · 프라이빗 복층 스파', '103': '103호 · 복층 스파' };
 
-function buildMessage(total, info) {
+function buildMessage(total, info, nights, jacInfo, longStayDiscount) {
   const name = document.getElementById('guest-name').value.trim() || '미입력';
   const phone = document.getElementById('guest-phone').value.trim() || '미입력';
   const adults = document.getElementById('adults').value;
   const kids = document.getElementById('kids').value;
-  const jacFee = isWinterMonth(checkinEl.value || DEFAULT_CHECKIN) ? JACUZZI_WINTER_FEE : JACUZZI_FEE;
-  const jac = document.getElementById('opt-jacuzzi').checked ? `이용 (${jacFee.toLocaleString()}원)` : '미이용';
+  const jacChecked = document.getElementById('opt-jacuzzi').checked;
+  let jac;
+  if (!jacChecked) {
+    jac = '미이용';
+  } else if (jacInfo.eventDiscount > 0) {
+    jac = `이용 (50,000원 → 30,000원 · 겨울 이벤트 평일 2만 원 할인)`;
+  } else {
+    jac = `이용 (${jacInfo.fee.toLocaleString()}원)`;
+  }
   const bbq = document.getElementById('opt-bbq').checked ? '이용' : '미이용';
-  return `[더 머물다 펜션 예약 문의]\n• 체크인: ${checkinEl.value} (1박)\n• 객실: ${ROOM_LABELS[selectedRoom]}\n• 인원: 성인 ${adults}명, 아동 ${kids}명\n• 옵션: 실외 자쿠지(${jac}), 바비큐(${bbq})\n• 예상 합계: ${total.toLocaleString()}원\n• 예약자: ${name} (${phone})`;
+  const discounts = [];
+  if (jacChecked && jacInfo.eventDiscount > 0) {
+    discounts.push(`${jacInfo.sms} (-${jacInfo.eventDiscount.toLocaleString()}원)`);
+  }
+  if (longStayDiscount > 0) {
+    discounts.push(`연박 10% 할인 적용 (-${longStayDiscount.toLocaleString()}원)`);
+  }
+  const discountLine = discounts.length ? `\n• 할인: ${discounts.join(' / ')}` : '';
+  return `[더 머물다 펜션 예약 문의]\n• 체크인: ${checkinEl.value} (${nights}박)\n• 객실: ${ROOM_LABELS[selectedRoom]}\n• 인원: 성인 ${adults}명, 아동 ${kids}명\n• 옵션: 실외 자쿠지(${jac}), 바비큐(${bbq})${discountLine}\n• 예상 합계: ${total.toLocaleString()}원\n• 예약자: ${name} (${phone})`;
 }
 
 function update() {
   const checkinStr = checkinEl.value || DEFAULT_CHECKIN;
   const info = calcPrice(checkinStr);
+  const nights = Math.max(1, Number(document.getElementById('nights').value) || 1);
   const isWinter = isWinterMonth(checkinStr);
-  const jacuzziFee = isWinter ? JACUZZI_WINTER_FEE : JACUZZI_FEE;
+  const jacInfo = getJacuzziInfo(checkinStr);
+  const jacuzziFee = jacInfo.fee;
   const jacuzziLabel = document.getElementById('jacuzzi-label');
   if (jacuzziLabel) {
-    jacuzziLabel.textContent = isWinter
-      ? '🛁 실외 자쿠지 + 입욕제 (50,000원 · 동절기 12~2월)'
-      : '🛁 실외 자쿠지 + 입욕제 (30,000원)';
+    if (isWinter) {
+      jacuzziLabel.textContent = jacInfo.eventDiscount > 0
+        ? '🛁 실외 자쿠지 + 입욕제 (50,000원 → 30,000원 · 겨울 이벤트)'
+        : '🛁 실외 자쿠지 + 입욕제 (50,000원 · 동절기 12~2월)';
+    } else {
+      jacuzziLabel.textContent = '🛁 실외 자쿠지 + 입욕제 (30,000원)';
+    }
   }
   const price101 = Math.max(MIN_RATE, info.price);
   const price102 = Math.max(MIN_RATE, info.price);
@@ -883,24 +997,41 @@ function update() {
   document.getElementById('price-102').textContent = price102.toLocaleString() + '원';
   document.getElementById('price-103').textContent = price103.toLocaleString() + '원';
 
-  const roomPrice = selectedRoom === '101' ? price101 : selectedRoom === '102' ? price102 : price103;
+  const nightlyRate = selectedRoom === '101' ? price101 : selectedRoom === '102' ? price102 : price103;
+  const roomSubtotal = nightlyRate * nights;
+  const longStayDiscount = nights >= LONG_STAY_MIN_NIGHTS ? Math.round(roomSubtotal * LONG_STAY_DISCOUNT_RATE) : 0;
+  const roomAfterDiscount = roomSubtotal - longStayDiscount;
   const adults = Number(document.getElementById('adults').value);
   const kids = Number(document.getElementById('kids').value);
   const extraAdult = Math.max(0, adults - 2) * 20000;
   const extraKid = kids * 10000;
-  const jac = document.getElementById('opt-jacuzzi').checked ? jacuzziFee : 0;
+  const jacChecked = document.getElementById('opt-jacuzzi').checked;
+  const jac = jacChecked ? jacuzziFee : 0;
   const bbq = document.getElementById('opt-bbq').checked ? 20000 : 0;
-  const total = roomPrice + extraAdult + extraKid + jac + bbq;
+  const total = roomAfterDiscount + extraAdult + extraKid + jac + bbq;
+
+  const roomLines = nights > 1
+    ? `<div class="sum-line"><span>객실 요금 (${info.label} × ${nights}박)</span><strong>${roomSubtotal.toLocaleString()}원</strong></div>
+       <div class="sum-line sum-discount"><span>🎁 연박 10% 할인 (2박 이상)</span><strong>-${longStayDiscount.toLocaleString()}원</strong></div>`
+    : `<div class="sum-line"><span>객실 요금 (${info.label})</span><strong>${roomSubtotal.toLocaleString()}원</strong></div>`;
+  let jacLabelHtml;
+  if (jacInfo.eventDiscount > 0) {
+    jacLabelHtml = jacChecked
+      ? `<span>❄️ ${jacInfo.label}</span>`
+      : `<span>❄️ 실외 자쿠지·입욕제 (미이용)</span>`;
+  } else {
+    jacLabelHtml = `<span>${jacInfo.label}</span>`;
+  }
 
   document.getElementById('summary').innerHTML = `
-    <div class="sum-line"><span>객실 요금 (${info.label})</span><strong>${roomPrice.toLocaleString()}원</strong></div>
+    ${roomLines}
     <div class="sum-line"><span>인원 추가</span><strong>${(extraAdult + extraKid).toLocaleString()}원</strong></div>
-    <div class="sum-line"><span>실외 자쿠지·입욕제${isWinter ? ' (동절기 12~2월)' : ''}</span><strong>${jac.toLocaleString()}원</strong></div>
+    <div class="sum-line">${jacLabelHtml}<strong>${jac.toLocaleString()}원</strong></div>
     <div class="sum-line"><span>숯불 바비큐</span><strong>${bbq.toLocaleString()}원</strong></div>
     <div class="sum-total"><span>예상 총액</span><span>${total.toLocaleString()}원</span></div>
   `;
 
-  const msg = buildMessage(total, info);
+  const msg = buildMessage(total, info, nights, jacInfo, longStayDiscount);
   document.getElementById('sms-btn').href = 'sms:01094683662?body=' + encodeURIComponent(msg);
   return msg;
 }
@@ -913,7 +1044,7 @@ document.querySelectorAll('.room-btn').forEach(btn => {
   });
 });
 
-['checkin', 'adults', 'kids', 'opt-jacuzzi', 'opt-bbq', 'guest-name', 'guest-phone'].forEach(id => {
+['checkin', 'nights', 'adults', 'kids', 'opt-jacuzzi', 'opt-bbq', 'guest-name', 'guest-phone'].forEach(id => {
   document.getElementById(id).addEventListener('change', update);
   document.getElementById(id).addEventListener('input', update);
 });
