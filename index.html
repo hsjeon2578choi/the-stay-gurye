@@ -27,6 +27,7 @@
   "description": "전남 구례군 구례읍 섬진강로 286-42 더 머물다 펜션(3실: 101·102·103호). 산과 노을을 바라보는 하절기 야외수영장과 사계절 실외 온수 자쿠지를 갖춘 구례 수영장 있는 펜션입니다. KTX 구례구역 차량 8분, 개별 바비큐, 전용 주차. 실시간 요금 확인 및 직통 예약 문의.",
   "image": [
     "https://hsjeon2578choi.github.io/the-stay-gurye/assets/pool-sunset-unicorn.jpg",
+    "https://hsjeon2578choi.github.io/the-stay-gurye/assets/pool-daylight-float.jpg",
     "https://hsjeon2578choi.github.io/the-stay-gurye/assets/ext-bluehour-glass.jpg",
     "https://hsjeon2578choi.github.io/the-stay-gurye/assets/jacuzzi-tiles-towels.jpg",
     "https://hsjeon2578choi.github.io/the-stay-gurye/assets/ext-terrace-shade.jpg"
@@ -74,18 +75,22 @@
 </script>
 <style>
 :root {
-  --bg: #f8f5ef;
-  --surface: #ffffff;
-  --surface-alt: #f0ebe1;
-  --ink: #1b2a23;
-  --muted: #58665f;
-  --line: #dfd8cb;
-  --forest: #224436;
-  --accent: #b85d38;
-  --accent-hover: #9f4d2c;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EFE7;
+  --ink: #12202F;
+  --muted: #5B6673;
+  --line: #EAE5DC;
+  --navy: #0E1726;
+  --navy-2: #101E2E;
+  --gold: #C59B5F;
+  --gold-hover: #B0874C;
+  --gold-soft: #E7C995;
   --radius: 16px;
+  --shadow: 0 1px 2px rgba(16,27,43,.05), 0 10px 28px rgba(16,27,43,.07);
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 html, body {
   margin: 0;
   padding: 0;
@@ -97,156 +102,220 @@ html, body {
 }
 a { color: inherit; text-decoration: none; }
 
+/* ---------------- HERO ---------------- */
 .hero {
-  background: linear-gradient(145deg, #1d382d 0%, #2e5243 60%, #486753 100%);
-  color: #f9f6ef;
-  padding: 56px 20px 48px;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(560px, 88vh, 780px);
+  display: flex;
+  align-items: flex-end;
+  padding: 110px 20px 46px;
+  color: #fff;
+  background: #0E1726 url("./assets/pool-sunset-unicorn.jpg") center 42% / cover no-repeat;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(14,23,38,0.45) 0%, rgba(14,23,38,0.28) 45%, rgba(14,23,38,0.82) 100%);
 }
 .hero-inner {
-  max-width: 960px;
+  max-width: 980px;
+  width: 100%;
   margin: 0 auto;
+  text-shadow: 0 2px 18px rgba(8,14,24,.55);
 }
 .eyebrow {
   display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #e6d5b8;
-  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+  padding: 5px 13px;
+  border: 1px solid rgba(231,201,149,0.45);
+  border-radius: 999px;
+  background: rgba(14,23,38,0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-shadow: none;
 }
 .hero h1 {
-  margin: 0 0 12px;
-  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
-  line-height: 1.28;
-  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5.6vw, 3.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #fff;
   word-break: keep-all;
 }
-.hero p {
-  margin: 0 0 22px;
-  max-width: 620px;
-  color: #e1ebe4;
-  font-size: 1.02rem;
+.hero h1 .hero-brand { color: var(--gold-soft); }
+.hero-sub {
+  margin: 0 0 18px;
+  font-size: clamp(1rem, 2.3vw, 1.24rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #EDF2F7;
 }
-.badges {
+.hero-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 24px;
 }
-.badge {
+.chip {
   background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.2);
-  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  padding: 7px 14px;
   border-radius: 999px;
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-shadow: none;
 }
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+.chip--gold {
+  background: rgba(197,155,95,0.94);
+  border-color: rgba(255,255,255,0.4);
+  color: #141C26;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-gold {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #D6AF73, #C59B5F);
+  color: #131B25;
+  font-weight: 800;
+  font-size: 1.04rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
+  text-shadow: none;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
 }
-@media (min-width: 820px) {
-  .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 34px; }
+.btn-gold:hover { background: #B0874C; color: #fff; transform: translateY(-1px); }
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.72);
+  background: rgba(14,23,38,.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-shadow: none;
+  transition: background .2s ease;
 }
-.hero-media {
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.28);
-  box-shadow: 0 18px 44px rgba(0,0,0,0.28);
-  background: #142a21;
-}
-.hero-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.btn-line:hover { background: rgba(255,255,255,.18); }
 
+/* ---------------- LAYOUT ---------------- */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 30px 18px 64px;
+}
+.section-title {
+  margin: 38px 0 8px;
+  padding-left: 12px;
+  border-left: 4px solid var(--gold);
+  font-size: 1.34rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.container > .section-title:first-child { margin-top: 4px; }
 .section-lead {
-  margin: -6px 0 16px;
+  margin: 0 0 14px;
+  padding-left: 16px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
-.gallery {
+/* ---------------- COMPACT PHOTO GRIDS ---------------- */
+.photo-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 36px;
+  gap: 10px;
+  margin: 0 0 30px;
 }
-@media (min-width: 760px) {
-  .gallery { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (min-width: 720px) {
+  .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
 }
-.gallery-item {
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
+.photo-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
   border-radius: 14px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  background: #E9E4DA;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
 }
-.gallery-item a { display: block; }
-.gallery-item img {
+.photo-tile img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.25s ease;
+  object-position: center 50%;
+  transition: transform .35s ease;
 }
-.gallery-item a:hover img,
-.gallery-item a:focus-visible img { transform: scale(1.03); }
-.gallery-item figcaption {
-  padding: 10px 12px 11px;
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.45;
+.photo-tile:hover img,
+.photo-tile:focus-visible img { transform: scale(1.04); }
+.photo-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14,23,38,0) 62%, rgba(14,23,38,.30) 100%);
+  opacity: 0;
+  transition: opacity .25s ease;
 }
-.gallery-item figcaption strong {
-  display: block;
-  color: var(--ink);
-  font-size: 0.92rem;
-  margin-bottom: 2px;
+.photo-tile:hover::after,
+.photo-tile:focus-visible::after { opacity: 1; }
+.photo-tile--daybed img { object-position: center 66%; }
+.photo-tile--bedw img { object-position: center 62%; }
+
+.room-gallery-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 10px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.room-gallery-title::before {
+  content: "";
+  width: 6px;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
-.gallery--exterior { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 760px) {
-  .gallery--exterior { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-}
-.gallery--exterior .gallery-item img { aspect-ratio: 4 / 3; }
-.gallery--exterior .gallery-item--wide { grid-column: span 2; }
-.gallery--exterior .gallery-item--wide img { aspect-ratio: 16 / 9; }
-.gallery--exterior .gallery-item--daybed img { object-position: center 75%; }
-
-.gallery--rooms .gallery-item--feature { grid-column: span 2; }
-.gallery--rooms .gallery-item--feature img { aspect-ratio: 2 / 1; object-position: center 50%; }
-.gallery--rooms .gallery-item--bidet img { object-position: center 62%; }
-.gallery--rooms .gallery-item--wide { grid-column: span 2; }
-.gallery--rooms .gallery-item--wide img { aspect-ratio: 4 / 3; }
-.gallery--rooms .gallery-item--portrait img { aspect-ratio: 4 / 5; }
-.gallery--rooms .gallery-item--pano img { aspect-ratio: 16 / 9; }
-
-.gallery--pool { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 760px) {
-  .gallery--pool { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-}
-.gallery--pool .gallery-item--pano { grid-column: 1 / -1; }
-.gallery--pool .gallery-item--pano img { aspect-ratio: 1697 / 927; }
-.gallery--pool .gallery-item--portrait img { aspect-ratio: 3 / 4; }
-
-.gallery--three { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 760px) {
-  .gallery--three { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-}
-
+/* ---------------- ROOM CARDS ---------------- */
 .room-cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
 @media (min-width: 760px) {
   .room-cards { grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -260,11 +329,12 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.room-card-media { display: block; overflow: hidden; }
+.room-card-media { display: block; overflow: hidden; cursor: zoom-in; }
 .room-card-media img {
   display: block;
   width: 100%;
@@ -272,10 +342,10 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center 45%;
-  transition: transform 0.25s ease;
+  transition: transform .35s ease;
 }
 .room-card-media:hover img,
-.room-card-media:focus-visible img { transform: scale(1.03); }
+.room-card-media:focus-visible img { transform: scale(1.04); }
 @media (min-width: 760px) {
   .room-card-media img { aspect-ratio: 4 / 5; }
 }
@@ -284,33 +354,22 @@ a { color: inherit; text-decoration: none; }
   display: block;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--gold-hover);
   margin-bottom: 4px;
 }
-.room-card-body h3 { margin: 0 0 6px; font-size: 1.14rem; letter-spacing: -0.01em; }
+.room-card-body h3 { margin: 0 0 6px; font-size: 1.14rem; letter-spacing: -0.01em; color: var(--navy); }
 .room-card-body p { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
 .room-card-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .room-card-tags li {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--forest);
+  color: var(--navy);
   background: var(--surface-alt);
   border-radius: 999px;
   padding: 4px 10px;
 }
 
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 28px 18px 64px;
-}
-
-.section-title {
-  margin: 0 0 14px;
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-}
-
+/* ---------------- FEATURES ---------------- */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -321,18 +380,13 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   padding: 18px;
 }
-.feat-card strong {
-  display: block;
-  font-size: 1.02rem;
-  margin-bottom: 6px;
-}
-.feat-card span {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
+.feat-card strong { display: block; font-size: 1.02rem; margin-bottom: 6px; color: var(--navy); }
+.feat-card span { font-size: 0.9rem; color: var(--muted); }
 
+/* ---------------- BOOKING ---------------- */
 .booking-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -342,14 +396,13 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 760px) {
   .booking-grid { grid-template-columns: 1.15fr 0.85fr; }
 }
-
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   padding: 22px;
 }
-
 .field { margin-bottom: 16px; }
 .field label {
   display: block;
@@ -368,7 +421,6 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   color: var(--ink);
   font-size: 0.98rem;
 }
-
 .room-btn {
   width: 100%;
   display: flex;
@@ -385,17 +437,11 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   color: var(--ink);
 }
 .room-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: #fffdfb;
-  box-shadow: 0 0 0 2px rgba(184, 93, 56, 0.16);
+  border-color: var(--gold);
+  background: #FFFDF9;
+  box-shadow: 0 0 0 2px rgba(197,155,95,0.22);
 }
-.room-price {
-  font-weight: 800;
-  font-size: 1.02rem;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
+.room-price { font-weight: 800; font-size: 1.02rem; color: var(--gold-hover); white-space: nowrap; }
 .check-row {
   display: flex;
   justify-content: space-between;
@@ -407,18 +453,8 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   margin-bottom: 8px;
   cursor: pointer;
 }
-.check-row input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-}
-
-.summary {
-  background: var(--surface-alt);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
+.check-row input { width: 20px; height: 20px; accent-color: var(--gold); }
+.summary { background: var(--surface-alt); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
 .sum-line {
   display: flex;
   justify-content: space-between;
@@ -438,9 +474,9 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   padding-top: 10px;
   margin-top: 10px;
   border-top: 1px solid var(--line);
+  color: var(--navy);
 }
 .sum-total span:last-child { white-space: nowrap; flex-shrink: 0; }
-
 .btn {
   display: flex;
   justify-content: center;
@@ -455,174 +491,230 @@ input[type="date"], input[type="text"], input[type="tel"], select {
   margin-bottom: 10px;
 }
 .btn-primary {
-  background: var(--accent);
-  color: #ffffff;
+  background: linear-gradient(180deg, #D6AF73, #C59B5F);
+  color: #141C26;
+  box-shadow: 0 8px 20px rgba(197,155,95,.35);
 }
-.btn-primary:hover { background: var(--accent-hover); }
-.btn-secondary {
-  background: var(--forest);
-  color: #ffffff;
-}
-.btn-outline {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-}
-
-.notice {
-  font-size: 0.86rem;
-  color: var(--muted);
-  margin-top: 8px;
-}
+.btn-primary:hover { background: var(--gold-hover); color: #fff; }
+.btn-secondary { background: var(--navy); color: #ffffff; }
+.btn-secondary:hover { background: var(--navy-2); }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.notice { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
 
 .promo {
-  background: #fdf6ee;
-  border: 1px solid #ecd3b8;
+  background: #FBF7F0;
+  border: 1px solid #EAD9C2;
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 16px;
   font-size: 0.9rem;
   color: var(--ink);
 }
-.promo strong {
-  display: block;
-  font-size: 0.96rem;
-  margin: 6px 0 2px;
-}
-.promo-note {
-  display: block;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
+.promo strong { display: block; font-size: 0.96rem; margin: 6px 0 2px; color: var(--navy); }
+.promo-note { display: block; font-size: 0.82rem; color: var(--muted); }
 .promo-badge {
   display: inline-block;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--navy);
+  color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 2px 9px;
   border-radius: 999px;
 }
-.sum-discount strong { color: var(--accent); }
+.sum-discount strong { color: var(--gold-hover); }
 
+/* ---------------- INFO ---------------- */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
 }
-.info-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 0.92rem;
-  color: var(--muted);
-}
+.info-list { margin: 0; padding-left: 18px; font-size: 0.92rem; color: var(--muted); }
 .info-list li { margin-bottom: 6px; }
 
 footer {
   text-align: center;
-  padding: 24px 16px;
-  border-top: 1px solid var(--line);
+  padding: 26px 16px;
+  background: var(--navy);
+  color: #B9C4D2;
   font-size: 0.86rem;
-  color: var(--muted);
 }
-</style>
-</head>
+
+/* ---------------- QUICK BOOKING BAR (mobile) ---------------- */
+.quick-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(14,23,38,.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.quick-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.4);
+}
+.quick-btn--gold {
+  flex: 1.4;
+  background: linear-gradient(180deg, #D6AF73, #C59B5F);
+  color: #131B25;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(0,0,0,.3);
+}
+@media (min-width: 760px) { .quick-bar { display: none; } }
+@media (max-width: 759px) { body { padding-bottom: 72px; } }
+
+/* ---------------- LIGHTBOX ---------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(9,14,22,.94);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.lightbox[hidden] { display: none; }
+.lightbox-figure {
+  margin: 0;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.lightbox-figure figcaption {
+  margin-top: 12px;
+  color: #EDF2F7;
+  font-size: 0.92rem;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 640px;
+}
+.lightbox-figure figcaption strong { display: block; color: var(--gold-soft); font-size: 1rem; margin-bottom: 2px; }
+.lightbox-close, .lightbox-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(14,23,38,.6);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-close { top: 14px; right: 14px; font-size: 1.15rem; }
+.lightbox-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox-count {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #B9C4D2;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+</style></head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">전남 구례군 구례읍 섬진강로 286-42 · 수영장 있는 펜션</span>
-      <h1>구례 수영장 있는 펜션,<br>하절기 야외수영장 &amp; 사계절 실외 자쿠지<br>더 머물다 펜션</h1>
-      <p>KTX 구례구역에서 차로 8분. 산과 노을을 바라보는 하절기 야외수영장과 사계절 실외 온수 자쿠지를 함께 누릴 수 있는 구례읍 초입의 프라이빗 3실 펜션입니다.</p>
-      <div class="badges">
-        <span class="badge">🏊 하절기 야외수영장</span>
-        <span class="badge">🛁 사계절 실외 자쿠지</span>
-        <span class="badge">🚄 구례구역 차량 8분</span>
-        <span class="badge">🍲 구례읍 상권·맛집 5분</span>
-      </div>
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow">전남 구례군 구례읍 섬진강로 286-42 · 구례구역 차량 8분</span>
+    <h1>구례 수영장 있는 펜션<br><span class="hero-brand">더 머물다</span></h1>
+    <p class="hero-sub">하절기 야외수영장 · 사계절 실외 자쿠지 · 복층 3실</p>
+    <div class="hero-chips">
+      <span class="chip">1박 14만~</span>
+      <span class="chip chip--gold">❄️ 겨울 이벤트 평일 자쿠지 2만 할인</span>
+      <span class="chip">🎁 2박 이상 연박 10% 할인</span>
     </div>
-    <figure class="hero-media">
-      <img src="./assets/pool-sunset-unicorn.jpg" alt="노을 진 산과 차양막 아래 유니콘 튜브가 떠 있는 구례 더 머물다 펜션 하절기 야외 수영장" width="1697" height="927" fetchpriority="high">
-    </figure>
+    <div class="hero-cta">
+      <a class="btn-gold" href="#booking">요금 확인 · 예약하기</a>
+      <a class="btn-line" href="#rooms">객실 둘러보기</a>
+    </div>
   </div>
 </header>
 
 <main class="container">
-  <h2 class="section-title">🏊 수영장 있는 펜션 · 야외 수영장</h2>
-  <p class="section-lead">산과 노을이 한눈에 담기는 더 머물다의 하절기 야외 수영장입니다. 차양막 그늘과 라탄 캐노피 데이베드, 스트로 파라솔이 있는 야외 라운지에서 여름날의 여유를 즐겨보세요.</p>
-  <section class="gallery gallery--pool" aria-label="더 머물다 펜션 야외 수영장 사진 갤러리">
-    <figure class="gallery-item gallery-item--pano">
-      <a href="./assets/pool-sunset-unicorn.jpg" target="_blank" rel="noopener">
-        <img src="./assets/pool-sunset-unicorn.jpg" alt="노을 진 초록 산과 차양막 아래, 유니콘 튜브가 떠 있는 더 머물다 펜션 하절기 야외 수영장" width="1697" height="927" loading="lazy">
-      </a>
-      <figcaption><strong>노을 지는 야외 수영장</strong>해 질 녘 산등성이와 차양막 그늘 아래, 유니콘 튜브가 떠 있는 하절기 야외 수영장</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--portrait">
-      <a href="./assets/ext-daybed-mountain.jpg" target="_blank" rel="noopener">
-        <img src="./assets/ext-daybed-mountain.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 그린 쿠션" width="1089" height="1444" loading="lazy">
-      </a>
-      <figcaption><strong>라탄 캐노피 데이베드</strong>수영장 옆에서 산 전망을 바라보며 누워 쉴 수 있는 캐노피 데이베드</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/ext-glass-parasol.jpg" target="_blank" rel="noopener">
-        <img src="./assets/ext-glass-parasol.jpg" alt="파란 하늘 아래 하얀 유리 지붕과 화이트 커튼, 스트로 파라솔이 있는 더 머물다 펜션 외관" width="1254" height="1254" loading="lazy">
-      </a>
-      <figcaption><strong>유리 지붕 &amp; 스트로 파라솔</strong>하얀 프레임 유리 지붕과 커튼, 스트로 파라솔이 어우러진 야외 라운지</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--portrait">
-      <a href="./assets/ext-mountain-view-glass.jpg" target="_blank" rel="noopener">
-        <img src="./assets/ext-mountain-view-glass.jpg" alt="유리 천장 아래 파라솔과 붉은 기와 지붕 너머로 펼쳐진 초록 산과 흰 구름 하늘" width="1100" height="1430" loading="lazy">
-      </a>
-      <figcaption><strong>유리 천장 아래 마운틴뷰</strong>흰 커튼이 드리운 유리 천장 아래로 펼쳐진 구례의 초록 산과 파란 하늘</figcaption>
-    </figure>
+  <h2 class="section-title" id="pool">🏊 하절기 야외수영장</h2>
+  <p class="section-lead">산과 노을을 바라보는 하절기 야외 수영장입니다. 차양막 그늘과 라탄 캐노피 데이베드, 스트로 파라솔이 있는 야외 라운지가 함께 있어요.</p>
+  <section class="photo-grid" aria-label="더 머물다 펜션 하절기 야외수영장 사진">
+    <a class="photo-tile" href="./assets/pool-sunset-unicorn.jpg" target="_blank" rel="noopener" data-cap="노을 지는 하절기 야외 수영장" data-desc="해 질 녘 산등성이와 차양막 그늘 아래, 유니콘 튜브가 떠 있는 하절기 야외 수영장" aria-label="노을 지는 하절기 야외 수영장 사진 크게 보기">
+      <img src="./assets/pool-sunset-unicorn.jpg" alt="노을 진 초록 산과 차양막 아래, 유니콘 튜브가 떠 있는 더 머물다 펜션 하절기 야외 수영장" width="1697" height="927" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/pool-daylight-float.jpg" target="_blank" rel="noopener" data-cap="한낮의 하절기 야외 수영장" data-desc="한낮의 파란 하늘 아래 초록 산을 배경으로, 차양막 그늘과 알록달록한 가랜드가 걸린 수영장 물 위에 튜브가 떠 있는 모습" aria-label="한낮의 하절기 야외 수영장 사진 크게 보기">
+      <img src="./assets/pool-daylight-float.jpg" alt="한낮의 파란 하늘과 초록 산을 배경으로 차양막 그늘과 알록달록한 가랜드, 분홍·노랑·민트 튜브가 떠 있는 더 머물다 펜션 하절기 야외 수영장" width="1254" height="1254" loading="lazy">
+    </a>
+    <a class="photo-tile photo-tile--daybed" href="./assets/ext-daybed-mountain.jpg" target="_blank" rel="noopener" data-cap="라탄 캐노피 데이베드" data-desc="수영장 옆에서 산 전망을 바라보며 누워 쉴 수 있는 캐노피 데이베드" aria-label="라탄 캐노피 데이베드 사진 크게 보기">
+      <img src="./assets/ext-daybed-mountain.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 그린 쿠션" width="1089" height="1444" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/ext-glass-parasol.jpg" target="_blank" rel="noopener" data-cap="유리 지붕 &amp; 스트로 파라솔" data-desc="하얀 프레임 유리 지붕과 커튼, 스트로 파라솔이 어우러진 야외 라운지" aria-label="유리 지붕 &amp; 스트로 파라솔 사진 크게 보기">
+      <img src="./assets/ext-glass-parasol.jpg" alt="파란 하늘 아래 하얀 유리 지붕과 화이트 커튼, 스트로 파라솔이 있는 더 머물다 펜션 외관" width="1254" height="1254" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/ext-mountain-view-glass.jpg" target="_blank" rel="noopener" data-cap="유리 천장 아래 마운틴뷰" data-desc="흰 커튼이 드리운 유리 천장 아래로 펼쳐진 구례의 초록 산과 파란 하늘" aria-label="유리 천장 아래 마운틴뷰 사진 크게 보기">
+      <img src="./assets/ext-mountain-view-glass.jpg" alt="유리 천장 아래 파라솔과 붉은 기와 지붕 너머로 펼쳐진 초록 산과 흰 구름 하늘" width="1100" height="1430" loading="lazy">
+    </a>
   </section>
 
-  <h2 class="section-title">사계절 실외 자쿠지 &amp; 무드</h2>
-  <p class="section-lead">실제 촬영한 더 머물다의 사계절 실외 자쿠지 공간입니다. 청자 타일과 대나무 가림막, 따뜻한 온수와 스파 소품이 어우러진 프라이빗한 휴식을 만나보세요.</p>
-  <section class="gallery gallery--three" aria-label="더 머물다 펜션 프라이빗 실외 자쿠지 사진 갤러리">
-    <figure class="gallery-item">
-      <a href="./assets/jacuzzi-tiles-towels.jpg" target="_blank" rel="noopener">
-        <img src="./assets/jacuzzi-tiles-towels.jpg" alt="청자 타일 수조와 대나무 가림막, 수건 바구니와 와인잔·캔들이 놓인 더 머물다 펜션 사계절 실외 자쿠지" width="1233" height="1276" loading="lazy">
-      </a>
-      <figcaption><strong>사계절 실외 자쿠지</strong>청자 타일 수조와 대나무 가림막, 수건 바구니와 스파 소품이 준비된 자쿠지</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/jacuzzi-wine-tray.jpg" target="_blank" rel="noopener">
-        <img src="./assets/jacuzzi-wine-tray.jpg" alt="와인잔과 캔들 랜턴, 입욕제 유리병이 담긴 트레이와 물이 흐르는 실외 자쿠지" width="1234" height="1275" loading="lazy">
-      </a>
-      <figcaption><strong>온수 자쿠지 &amp; 무드</strong>물이 흐르는 자쿠지 옆, 와인잔과 캔들·입욕제로 완성되는 휴식</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/jacuzzi-bath-salts.jpg" target="_blank" rel="noopener">
-        <img src="./assets/jacuzzi-bath-salts.jpg" alt="분홍 트레이 위 입욕제와 오일 유리 용기, 흰 캔들 랜턴 옆의 실외 자쿠지 수조" width="1254" height="1254" loading="lazy">
-      </a>
-      <figcaption><strong>입욕제 &amp; 캔들 트레이</strong>입욕제와 오일, 캔들 랜턴이 놓인 레이스 트레이</figcaption>
-    </figure>
+  <h2 class="section-title">♨️ 사계절 실외 자쿠지</h2>
+  <p class="section-lead">청자 타일과 대나무 가림막, 입욕제와 캔들 소품이 준비된 사계절 실외 자쿠지입니다. 사계절 내내 따뜻한 온수 스파를 즐겨보세요.</p>
+  <section class="photo-grid" aria-label="더 머물다 펜션 사계절 실외 자쿠지 사진">
+    <a class="photo-tile" href="./assets/jacuzzi-tiles-towels.jpg" target="_blank" rel="noopener" data-cap="사계절 실외 자쿠지" data-desc="청자 타일 수조와 대나무 가림막, 수건 바구니와 스파 소품이 준비된 자쿠지" aria-label="사계절 실외 자쿠지 사진 크게 보기">
+      <img src="./assets/jacuzzi-tiles-towels.jpg" alt="청자 타일 수조와 대나무 가림막, 수건 바구니와 와인잔·캔들이 놓인 더 머물다 펜션 사계절 실외 자쿠지" width="1233" height="1276" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/jacuzzi-wine-tray.jpg" target="_blank" rel="noopener" data-cap="온수 자쿠지 &amp; 무드" data-desc="물이 흐르는 자쿠지 옆, 와인잔과 캔들·입욕제로 완성되는 휴식" aria-label="온수 자쿠지 &amp; 무드 사진 크게 보기">
+      <img src="./assets/jacuzzi-wine-tray.jpg" alt="와인잔과 캔들 랜턴, 입욕제 유리병이 담긴 트레이와 물이 흐르는 실외 자쿠지" width="1234" height="1275" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/jacuzzi-bath-salts.jpg" target="_blank" rel="noopener" data-cap="입욕제 &amp; 캔들 트레이" data-desc="입욕제와 오일, 캔들 랜턴이 놓인 레이스 트레이" aria-label="입욕제 &amp; 캔들 트레이 사진 크게 보기">
+      <img src="./assets/jacuzzi-bath-salts.jpg" alt="분홍 트레이 위 입욕제와 오일 유리 용기, 흰 캔들 랜턴 옆의 실외 자쿠지 수조" width="1254" height="1254" loading="lazy">
+    </a>
   </section>
 
-  <h2 class="section-title">외관 &amp; 테라스</h2>
-  <p class="section-lead">해 질 녘 유리 천장에 조명이 켜지는 글라스하우스와 차양막 아래 선베드·야외 테이블이 있는 테라스, 야외 수영장까지 — 더 머물다의 외부 공간입니다.</p>
-  <section class="gallery gallery--exterior" aria-label="더 머물다 펜션 외관 및 테라스 사진 갤러리">
-    <figure class="gallery-item">
-      <a href="./assets/ext-bluehour-glass.jpg" target="_blank" rel="noopener">
-        <img src="./assets/ext-bluehour-glass.jpg" alt="해 질 녘 푸른 하늘 아래 에디슨 조명이 켜진 유리 천장과 복층 난간이 보이는 더 머물다 펜션 글라스하우스 외관" width="1452" height="1083" loading="lazy">
-      </a>
-      <figcaption><strong>해 질 녘 글라스하우스</strong>푸른 저녁 하늘과 에디슨 펜던트 조명이 어우러진 유리 천장 외관</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/ext-terrace-shade.jpg" target="_blank" rel="noopener">
-        <img src="./assets/ext-terrace-shade.jpg" alt="차양막 그늘 아래 썬베드와 야외 테이블, 자쿠지와 글라스하우스, 뒤편 야외 수영장이 보이는 테라스 전경" width="1469" height="1071" loading="lazy">
-      </a>
-      <figcaption><strong>차양막 아래 테라스</strong>썬베드와 야외 테이블, 자쿠지와 글라스하우스, 야외 수영장이 이어지는 테라스</figcaption>
-    </figure>
+  <h2 class="section-title">🏡 외관·테라스</h2>
+  <p class="section-lead">해 질 녘 조명이 켜지는 글라스하우스와 차양막 아래 선베드·야외 테이블이 있는 테라스입니다.</p>
+  <section class="photo-grid" aria-label="더 머물다 펜션 외관 및 테라스 사진">
+    <a class="photo-tile" href="./assets/ext-bluehour-glass.jpg" target="_blank" rel="noopener" data-cap="해 질 녘 글라스하우스" data-desc="푸른 저녁 하늘과 에디슨 펜던트 조명이 어우러진 유리 천장 외관" aria-label="해 질 녘 글라스하우스 사진 크게 보기">
+      <img src="./assets/ext-bluehour-glass.jpg" alt="해 질 녘 푸른 하늘 아래 에디슨 조명이 켜진 유리 천장과 복층 난간이 보이는 더 머물다 펜션 글라스하우스 외관" width="1452" height="1083" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/ext-terrace-shade.jpg" target="_blank" rel="noopener" data-cap="차양막 아래 테라스" data-desc="썬베드와 야외 테이블, 자쿠지와 글라스하우스, 야외 수영장이 이어지는 테라스" aria-label="차양막 아래 테라스 사진 크게 보기">
+      <img src="./assets/ext-terrace-shade.jpg" alt="차양막 그늘 아래 썬베드와 야외 테이블, 자쿠지와 글라스하우스, 뒤편 야외 수영장이 보이는 테라스 전경" width="1469" height="1071" loading="lazy">
+    </a>
   </section>
 
-  <h2 class="section-title">객실 소개</h2>
-  <p class="section-lead">복층형 프라이빗 스파 객실 3실(101호·102호·103호)을 운영합니다. 실제 객실 내부 모습은 아래 ‘객실 내부 &amp; 복층 공간’ 갤러리에서 자세히 보실 수 있어요.</p>
-  <section class="room-cards" aria-label="더 머물다 펜션 객실 소개">
+  <h2 class="section-title" id="rooms">객실 소개</h2>
+  <p class="section-lead">복층형 프라이빗 스파 객실 3실(101호·102호·103호)을 운영합니다. 실제 내부 모습은 아래 ‘🛏️ 101·102·103호 객실’ 사진에서 자세히 보실 수 있어요.</p>
+<section class="room-cards" aria-label="더 머물다 펜션 객실 소개">
     <article class="room-card">
-      <a class="room-card-media" href="./assets/room-101-duplex-wide.jpg" target="_blank" rel="noopener">
+      <a class="room-card-media js-lightbox" href="./assets/room-101-duplex-wide.jpg" target="_blank" rel="noopener">
         <img src="./assets/room-101-duplex-wide.jpg" alt="화이트 톤 1층 침대와 소파, 다이닝 테이블, 유니언잭 포인트 주방, 복층으로 오르는 나무 계단과 철제 난간이 한눈에 보이는 101호 복층 객실 전경" width="1448" height="1086" loading="lazy">
       </a>
       <div class="room-card-body">
@@ -637,7 +729,7 @@ footer {
       </div>
     </article>
     <article class="room-card">
-      <a class="room-card-media" href="./assets/room-102-duplex-wide.jpg" target="_blank" rel="noopener">
+      <a class="room-card-media js-lightbox" href="./assets/room-102-duplex-wide.jpg" target="_blank" rel="noopener">
         <img src="./assets/room-102-duplex-wide.jpg" alt="에디슨 조명과 실링팬이 있는 높은 천장, 블랙 프레임 침대와 그린 라운지 체어, 유니언잭 냉장고가 있는 주방, 2층 복층 난간과 나무 계단이 보이는 102호 복층 객실" width="1447" height="1087" loading="lazy">
       </a>
       <div class="room-card-body">
@@ -652,8 +744,8 @@ footer {
       </div>
     </article>
     <article class="room-card">
-      <a class="room-card-media" href="./assets/room-103-bed.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-103-bed.jpg" alt="화이트 침구와 블랙 프레임 침대, 체크 쿠션, 네이비 암막 커튼과 따뜻한 간접 조명이 있는 103호 침실" width="1099" height="1431" loading="lazy">
+      <a class="room-card-media js-lightbox" href="./assets/room-103-duplex-wide.jpg" target="_blank" rel="noopener" aria-label="103호 1층 전체 전경 크게 보기">
+        <img src="./assets/room-103-duplex-wide.jpg" alt="화이트 침구와 블랙 프레임 침대, 체크 쿠션, 주황·그린 다이닝 체어와 대리석 식탁, 네이비 주방과 커튼, 은은한 간접조명이 있는 103호 1층 객실 전경" width="1466" height="1073" loading="lazy">
       </a>
       <div class="room-card-body">
         <span class="room-card-eyebrow">복층형 스파 객실 · 기준 2인 / 최대 4인</span>
@@ -668,108 +760,76 @@ footer {
     </article>
   </section>
 
-  <h2 class="section-title">객실 내부 &amp; 복층 공간</h2>
-  <p class="section-lead">주방, 침실, 욕실부터 복층 계단과 2층 라운지까지 — 실제 더 머물다 객실 내부를 사진으로 만나보세요.</p>
-  <section class="gallery gallery--rooms" aria-label="더 머물다 펜션 객실 내부 및 복층 공간 사진 갤러리">
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-101-duplex-wide.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-duplex-wide.jpg" alt="화이트 톤 1층 침대와 소파, 다이닝 테이블, 유니언잭 포인트 주방, 복층으로 오르는 나무 계단과 철제 난간이 보이는 101호 복층 객실 전경" width="1448" height="1086" loading="lazy">
-      </a>
-      <figcaption><strong>101호 복층 전경</strong>1층 침대와 소파·다이닝, 주방, 복층 계단과 난간이 한눈에 보이는 101호 전경</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-101-kitchen.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-kitchen.jpg" alt="유니언잭 디자인 냉장고와 밥솥, 전자레인지, 토스터, 전기포트, 인덕션, 싱크대가 있는 101호 주방" width="1442" height="1091" loading="lazy">
-      </a>
-      <figcaption><strong>101호 주방</strong>유니언잭 냉장고와 밥솥, 토스터, 전자레인지, 전기포트, 인덕션이 준비된 주방</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-101-loft-bath.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-loft-bath.jpg" alt="복층 라운지의 그린 라운지 체어와 대리석 테이블, 유리 칸막이 너머 비데·세면대·원형 거울이 보이는 101호 복층 욕실" width="1434" height="1097" loading="lazy">
-      </a>
-      <figcaption><strong>101호 복층 라운지 &amp; 유리 욕실</strong>그린 라운지 체어와 대리석 테이블, 유리로 분리된 욕실이 함께 보이는 복층 공간</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-101-bath.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-bath.jpg" alt="화이트 마블 타일 벽면의 원형 거울과 세면대, 비데, 샤워기, 타월 선반이 있는 101호 1층 욕실" width="1460" height="1078" loading="lazy">
-      </a>
-      <figcaption><strong>101호 1층 욕실</strong>원형 거울과 세면대, 비데, 샤워기가 갖춰진 화이트 마블 욕실</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--portrait">
-      <a href="./assets/room-101-bed-window.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-bed-window.jpg" alt="높은 통창과 에디슨 펜던트 조명, 화이트 레이스 커튼과 네이비 암막 커튼, 화이트 침구 침대가 있는 101호 침실" width="1081" height="1455" loading="lazy">
-      </a>
-      <figcaption><strong>101호 침실 &amp; 높은 통창</strong>에디슨 조명이 내려오는 높은 창과 네이비 암막 커튼, 화이트 침구의 침실</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/room-101-bed-top.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-bed-top.jpg" alt="위에서 내려다본 화이트 침구 침대와 잎무늬 쿠션, 네이비 암막 커튼과 레이스 커튼" width="1268" height="1241" loading="lazy">
-      </a>
-      <figcaption><strong>101호 침대 위 뷰</strong>네이비 암막 커튼과 레이스 커튼, 화이트 침구를 위에서 내려다본 모습</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/room-101-loft-window.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-loft-window.jpg" alt="초록 잎이 가득한 가로 창문 아래 투칸 쿠션을 올린 올리브 그린 라운지 체어가 놓인 101호 복층 공간" width="1254" height="1254" loading="lazy">
-      </a>
-      <figcaption><strong>101호 복층 창가뷰</strong>초록 잎이 가득한 가로 창문과 그린 라운지 체어가 있는 복층 공간</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <a href="./assets/room-101-loft-bed.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-101-loft-bed.jpg" alt="경사진 천장 아래 잎무늬 침구 침대와 초록 창문, 투칸 쿠션 그린 라운지 체어가 놓인 101호 복층 침대" width="1254" height="1254" loading="lazy">
-      </a>
-      <figcaption><strong>101호 복층 침대</strong>초록 창가뷰 옆에 놓인 복층 침대와 그린 라운지 체어</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-102-duplex-wide.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-102-duplex-wide.jpg" alt="에디슨 조명과 실링팬이 있는 높은 천장, 블랙 프레임 침대와 그린 라운지 체어, 유니언잭 냉장고가 있는 주방, 2층 복층 난간과 나무 계단이 보이는 102호 복층 객실 전경" width="1447" height="1087" loading="lazy">
-      </a>
-      <figcaption><strong>102호 복층 객실 전경</strong>침대와 라운지 체어, 유니언잭 포인트 주방, 2층 복층 난간과 나무 계단이 한눈에 보이는 102호 전경</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide gallery-item--pano">
-      <a href="./assets/room-102-kitchen-stairs.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-102-kitchen-stairs.jpg" alt="유니언잭 냉장고와 다크티얼 주방, 유니언잭 쿠션을 올린 그린 라운지 체어와 대리석 테이블, 철제 난간과 나무 계단이 보이는 102호 주방·복층 계단 정면" width="1678" height="937" loading="lazy">
-      </a>
-      <figcaption><strong>102호 주방 &amp; 복층 계단</strong>유니언잭 냉장고와 다크티얼 주방, 라운지 체어, 복층으로 오르는 나무 계단</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-102-loft-bed.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-102-loft-bed.jpg" alt="유니언잭 침구와 베개가 놓인 102호 복층 2층 침대, 가로 창과 유리로 된 욕실 세면대·변기" width="1455" height="1081" loading="lazy">
-      </a>
-      <figcaption><strong>102호 복층 침실 &amp; 욕실</strong>유니언잭 침구가 놓인 2층 침대와 가로 창, 유리 칸막이 너머 욕실</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-102-sofa-window.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-102-sofa-window.jpg" alt="가죽 소파와 그린 라운지 체어, 대리석 테이블, 통창과 네이비 커튼, 창밖 산 전망을 바라보는 102호 침대가 있는 거실" width="1447" height="1087" loading="lazy">
-      </a>
-      <figcaption><strong>102호 소파 &amp; 창가 마운틴뷰</strong>가죽 소파와 대리석 테이블, 통창 너머 산 전망과 창가 침대</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-102-bath.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-102-bath.jpg" alt="화이트 마블 타일에 비데와 세면대, 원형 거울과 샤워기, 어메니티가 준비된 102호 욕실" width="1445" height="1088" loading="lazy">
-      </a>
-      <figcaption><strong>102호 욕실</strong>화이트 마블 타일과 비데, 원형 거울, 샤워기, 어메니티가 준비된 욕실</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--portrait">
-      <a href="./assets/room-103-bed.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-103-bed.jpg" alt="화이트 침구와 블랙 프레임 침대, 체크 쿠션, 네이비 암막 커튼과 간접 조명, love. life. laugh. 창가가 있는 103호 침실" width="1099" height="1431" loading="lazy">
-      </a>
-      <figcaption><strong>103호 침실</strong>화이트 침구와 블랙 프레임 침대, 네이비 암막 커튼과 간접 조명이 어우러진 103호 침실</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--portrait">
-      <a href="./assets/room-103-kitchen.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-103-kitchen.jpg" alt="유니언잭 디자인 냉장고와 전자레인지, 토스터, 전기포트, 밥솥, 싱크대, 대리석 식탁이 있는 103호 주방" width="1132" height="1389" loading="lazy">
-      </a>
-      <figcaption><strong>103호 주방 &amp; 다이닝</strong>유니언잭 냉장고와 전자레인지, 토스터, 전기포트, 밥솥, 대리석 식탁이 준비된 103호 주방</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-item--wide">
-      <a href="./assets/room-103-overview.jpg" target="_blank" rel="noopener">
-        <img src="./assets/room-103-overview.jpg" alt="103호 침실, 복층 라운지, 욕실, 주방, 테라스·창가뷰를 한 장에 담은 구례 더 머물다 펜션 103호 콜라주" width="1448" height="1086" loading="lazy">
-      </a>
-      <figcaption><strong>103호 한눈에 보기</strong>침실, 복층, 욕실, 주방, 테라스·창가뷰까지 103호 전체 공간을 한 장에 담은 콜라주</figcaption>
-    </figure>
+  <h2 class="section-title">🛏️ 101·102·103호 객실</h2>
+  <p class="section-lead">실제 더 머물다 객실 내부입니다. 101호 · 102호 · 103호 순서로 담았습니다.</p>
+  <h3 class="room-gallery-title">101호 · 수영장 인접</h3>
+  <section class="photo-grid" aria-label="101호 객실 사진">
+    <a class="photo-tile" href="./assets/room-101-duplex-wide.jpg" target="_blank" rel="noopener" data-cap="101호 복층 전경" data-desc="1층 침대와 소파·다이닝, 주방, 복층 계단과 난간이 한눈에 보이는 101호 전경" aria-label="101호 복층 전경 사진 크게 보기">
+      <img src="./assets/room-101-duplex-wide.jpg" alt="화이트 톤 1층 침대와 소파, 다이닝 테이블, 유니언잭 포인트 주방, 복층으로 오르는 나무 계단과 철제 난간이 보이는 101호 복층 객실 전경" width="1448" height="1086" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-kitchen.jpg" target="_blank" rel="noopener" data-cap="101호 주방" data-desc="유니언잭 냉장고와 밥솥, 토스터, 전자레인지, 전기포트, 인덕션이 준비된 주방" aria-label="101호 주방 사진 크게 보기">
+      <img src="./assets/room-101-kitchen.jpg" alt="유니언잭 디자인 냉장고와 밥솥, 전자레인지, 토스터, 전기포트, 인덕션, 싱크대가 있는 101호 주방" width="1442" height="1091" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-loft-bath.jpg" target="_blank" rel="noopener" data-cap="101호 복층 라운지 &amp; 유리 욕실" data-desc="그린 라운지 체어와 대리석 테이블, 유리로 분리된 욕실이 함께 보이는 복층 공간" aria-label="101호 복층 라운지 &amp; 유리 욕실 사진 크게 보기">
+      <img src="./assets/room-101-loft-bath.jpg" alt="복층 라운지의 그린 라운지 체어와 대리석 테이블, 유리 칸막이 너머 비데·세면대·원형 거울이 보이는 101호 복층 욕실" width="1434" height="1097" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-bath.jpg" target="_blank" rel="noopener" data-cap="101호 1층 욕실" data-desc="원형 거울과 세면대, 비데, 샤워기가 갖춰진 화이트 마블 욕실" aria-label="101호 1층 욕실 사진 크게 보기">
+      <img src="./assets/room-101-bath.jpg" alt="화이트 마블 타일 벽면의 원형 거울과 세면대, 비데, 샤워기, 타월 선반이 있는 101호 1층 욕실" width="1460" height="1078" loading="lazy">
+    </a>
+    <a class="photo-tile photo-tile--bedw" href="./assets/room-101-bed-window.jpg" target="_blank" rel="noopener" data-cap="101호 침실 &amp; 높은 통창" data-desc="에디슨 조명이 내려오는 높은 창과 네이비 암막 커튼, 화이트 침구의 침실" aria-label="101호 침실 &amp; 높은 통창 사진 크게 보기">
+      <img src="./assets/room-101-bed-window.jpg" alt="높은 통창과 에디슨 펜던트 조명, 화이트 레이스 커튼과 네이비 암막 커튼, 화이트 침구 침대가 있는 101호 침실" width="1081" height="1455" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-bed-top.jpg" target="_blank" rel="noopener" data-cap="101호 침대 위 뷰" data-desc="네이비 암막 커튼과 레이스 커튼, 화이트 침구를 위에서 내려다본 모습" aria-label="101호 침대 위 뷰 사진 크게 보기">
+      <img src="./assets/room-101-bed-top.jpg" alt="위에서 내려다본 화이트 침구 침대와 잎무늬 쿠션, 네이비 암막 커튼과 레이스 커튼" width="1268" height="1241" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-loft-window.jpg" target="_blank" rel="noopener" data-cap="101호 복층 창가뷰" data-desc="초록 잎이 가득한 가로 창문과 그린 라운지 체어가 있는 복층 공간" aria-label="101호 복층 창가뷰 사진 크게 보기">
+      <img src="./assets/room-101-loft-window.jpg" alt="초록 잎이 가득한 가로 창문 아래 투칸 쿠션을 올린 올리브 그린 라운지 체어가 놓인 101호 복층 공간" width="1254" height="1254" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-101-loft-bed.jpg" target="_blank" rel="noopener" data-cap="101호 복층 침대" data-desc="초록 창가뷰 옆에 놓인 복층 침대와 그린 라운지 체어" aria-label="101호 복층 침대 사진 크게 보기">
+      <img src="./assets/room-101-loft-bed.jpg" alt="경사진 천장 아래 잎무늬 침구 침대와 초록 창문, 투칸 쿠션 그린 라운지 체어가 놓인 101호 복층 침대" width="1254" height="1254" loading="lazy">
+    </a>
+  </section>
+  <h3 class="room-gallery-title">102호 · 프라이빗 복층 스파</h3>
+  <section class="photo-grid" aria-label="102호 객실 사진">
+    <a class="photo-tile" href="./assets/room-102-duplex-wide.jpg" target="_blank" rel="noopener" data-cap="102호 복층 객실 전경" data-desc="침대와 라운지 체어, 유니언잭 포인트 주방, 2층 복층 난간과 나무 계단이 한눈에 보이는 102호 전경" aria-label="102호 복층 객실 전경 사진 크게 보기">
+      <img src="./assets/room-102-duplex-wide.jpg" alt="에디슨 조명과 실링팬이 있는 높은 천장, 블랙 프레임 침대와 그린 라운지 체어, 유니언잭 냉장고가 있는 주방, 2층 복층 난간과 나무 계단이 보이는 102호 복층 객실 전경" width="1447" height="1087" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-102-kitchen-stairs.jpg" target="_blank" rel="noopener" data-cap="102호 주방 &amp; 복층 계단" data-desc="유니언잭 냉장고와 다크티얼 주방, 라운지 체어, 복층으로 오르는 나무 계단" aria-label="102호 주방 &amp; 복층 계단 사진 크게 보기">
+      <img src="./assets/room-102-kitchen-stairs.jpg" alt="유니언잭 냉장고와 다크티얼 주방, 유니언잭 쿠션을 올린 그린 라운지 체어와 대리석 테이블, 철제 난간과 나무 계단이 보이는 102호 주방·복층 계단 정면" width="1678" height="937" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-102-loft-bed.jpg" target="_blank" rel="noopener" data-cap="102호 복층 침실 &amp; 욕실" data-desc="유니언잭 침구가 놓인 2층 침대와 가로 창, 유리 칸막이 너머 욕실" aria-label="102호 복층 침실 &amp; 욕실 사진 크게 보기">
+      <img src="./assets/room-102-loft-bed.jpg" alt="유니언잭 침구와 베개가 놓인 102호 복층 2층 침대, 가로 창과 유리로 된 욕실 세면대·변기" width="1455" height="1081" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-102-sofa-window.jpg" target="_blank" rel="noopener" data-cap="102호 소파 &amp; 창가 마운틴뷰" data-desc="가죽 소파와 대리석 테이블, 통창 너머 산 전망과 창가 침대" aria-label="102호 소파 &amp; 창가 마운틴뷰 사진 크게 보기">
+      <img src="./assets/room-102-sofa-window.jpg" alt="가죽 소파와 그린 라운지 체어, 대리석 테이블, 통창과 네이비 커튼, 창밖 산 전망을 바라보는 102호 침대가 있는 거실" width="1447" height="1087" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-102-bath.jpg" target="_blank" rel="noopener" data-cap="102호 욕실" data-desc="화이트 마블 타일과 비데, 원형 거울, 샤워기, 어메니티가 준비된 욕실" aria-label="102호 욕실 사진 크게 보기">
+      <img src="./assets/room-102-bath.jpg" alt="화이트 마블 타일에 비데와 세면대, 원형 거울과 샤워기, 어메니티가 준비된 102호 욕실" width="1445" height="1088" loading="lazy">
+    </a>
+  </section>
+  <h3 class="room-gallery-title">103호 · 복층 스파</h3>
+  <section class="photo-grid" aria-label="103호 객실 사진">
+    <a class="photo-tile" href="./assets/room-103-duplex-wide.jpg" target="_blank" rel="noopener" data-cap="103호 1층 전체 전경" data-desc="화이트 침구 침대, 다이닝 테이블, 주방, 네이비 커튼과 간접조명 천장이 한눈에 보이는 103호 1층" aria-label="103호 1층 전체 전경 사진 크게 보기">
+      <img src="./assets/room-103-duplex-wide.jpg" alt="화이트 침구와 블랙 프레임 침대, 체크 쿠션, 주황·그린 다이닝 체어와 대리석 식탁, 네이비 주방과 커튼, 은은한 간접조명이 있는 103호 1층 객실 전경" width="1466" height="1073" loading="lazy">
+    </a>
+    <a class="photo-tile photo-tile--bedw" href="./assets/room-103-bed-window.jpg" target="_blank" rel="noopener" data-cap="103호 1층 침실 &amp; 높은 통창" data-desc="화이트 침구와 체크 쿠션, love. life. laugh. 창과 네이비 커튼, 간접조명" aria-label="103호 1층 침실 &amp; 높은 통창 사진 크게 보기">
+      <img src="./assets/room-103-bed-window.jpg" alt="화이트 침구와 블랙 프레임 침대, 체크 쿠션, love. life. laugh. 창, 네이비 커튼과 간접조명이 있는 103호 1층 침실" width="1099" height="1431" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-103-kitchen-stairs.jpg" target="_blank" rel="noopener" data-cap="103호 주방 &amp; 복층 계단" data-desc="유니언잭 포인트 냉장고와 네이비 주방, 대리석 식탁, 블랙 철제 난간과 나무 계단" aria-label="103호 주방 &amp; 복층 계단 사진 크게 보기">
+      <img src="./assets/room-103-kitchen-stairs.jpg" alt="유니언잭 포인트 냉장고와 전자레인지·밥솥·싱크대, 대리석 식탁과 다이닝 체어, 검정 철제 난간과 나무 계단이 있는 103호 주방·복층 계단" width="1254" height="1254" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-103-loft-bed.jpg" target="_blank" rel="noopener" data-cap="103호 복층 침대 &amp; 라운지 체어" data-desc="복층에 놓인 침대와 빈티지 그린 가죽 투칸 라운지 체어, 터칸 쿠션" aria-label="103호 복층 침대 &amp; 라운지 체어 사진 크게 보기">
+      <img src="./assets/room-103-loft-bed.jpg" alt="복층에 놓인 회색 침구 침대와 빈티지 그린 가죽 투칸 라운지 체어, 터칸 쿠션, love. life. laugh. 창과 펜던트 조명" width="1453" height="1083" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-103-loft-bath.jpg" target="_blank" rel="noopener" data-cap="103호 복층 유리 욕실" data-desc="화이트 대리석 타일과 유리 칸막이, 세면대·비데·샤워부스" aria-label="103호 복층 유리 욕실 사진 크게 보기">
+      <img src="./assets/room-103-loft-bath.jpg" alt="복층에 자리한 유리 칸막이 욕실 — 화이트 대리석 타일, 세면대와 비데, 블랙 프레임 유리 도어와 샤워부스" width="1094" height="1437" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/room-103-bed-topview.jpg" target="_blank" rel="noopener" data-cap="103호 침대 하이앵글 뷰" data-desc="복층에서 내려다본 1층 침대와 스트라이프 쿠션, 네이비 커튼" aria-label="103호 침대 하이앵글 뷰 사진 크게 보기">
+      <img src="./assets/room-103-bed-topview.jpg" alt="복층에서 내려다본 103호 1층 침대 — 화이트 침구와 스트라이프 쿠션, 네이비 커튼" width="1456" height="1080" loading="lazy">
+    </a>
   </section>
 
-  <h2 class="section-title">더 머물다만의 매력</h2>
+<h2 class="section-title">더 머물다만의 매력</h2>
   <section class="features">
     <div class="feat-card">
       <strong>🏊 하절기 야외수영장</strong>
@@ -789,7 +849,7 @@ footer {
     </div>
   </section>
 
-  <h2 class="section-title">실시간 요금 확인 및 예약 신청</h2>
+<h2 class="section-title" id="booking">실시간 요금 확인 및 예약 신청</h2>
   <section class="booking-grid">
     <div class="card">
       <div class="promo">
@@ -921,6 +981,22 @@ footer {
 <footer>
   더 머물다 펜션 · 전남 구례군 구례읍 섬진강로 286-42 · 문의 010-9468-3662
 </footer>
+
+<div class="quick-bar" aria-label="빠른 예약">
+  <a class="quick-btn quick-btn--gold" href="#booking">요금 확인 · 예약</a>
+  <a class="quick-btn" href="sms:01094683662">💬 문자 문의</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <span class="lightbox-count" id="lightbox-count"></span>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">✕</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="이전 사진">‹</button>
+  <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="다음 사진">›</button>
+  <figure class="lightbox-figure">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
 
 <script>
 const BASE_RATE = 140000;       // 비수기 평일 1박 기준 요금
@@ -1139,6 +1215,56 @@ document.getElementById('copy-btn').addEventListener('click', () => {
 });
 
 update();
+
+// ---- photo lightbox ----
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.photo-tile, .js-lightbox'));
+  if (!links.length) return;
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-cap');
+  var lbCount = document.getElementById('lightbox-count');
+  var idx = 0;
+
+  function show(i) {
+    idx = (i + links.length) % links.length;
+    var a = links[idx];
+    var im = a.querySelector('img');
+    lbImg.src = a.getAttribute('href');
+    lbImg.alt = im ? im.alt : '';
+    var cap = a.getAttribute('data-cap') || (im ? im.alt : '');
+    var desc = a.getAttribute('data-desc') || (a.getAttribute('data-cap') ? '' : (im ? im.alt : ''));
+    lbCap.innerHTML = '<strong></strong><span></span>';
+    lbCap.querySelector('strong').textContent = cap;
+    lbCap.querySelector('span').textContent = desc;
+    lbCount.textContent = (idx + 1) + ' / ' + links.length;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      show(i);
+    });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', close);
+  document.getElementById('lightbox-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lightbox-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
 </script>
 </body>
 </html>
