@@ -111,7 +111,7 @@ a { color: inherit; text-decoration: none; }
   align-items: flex-end;
   padding: 110px 20px 46px;
   color: #fff;
-  background: #0E1726 url("./assets/pool-sunset-unicorn.jpg") center 42% / cover no-repeat;
+  background: #0E1726 url("./assets/pool-sunset-unicorn.jpg") center 38% / cover no-repeat;
   overflow: hidden;
 }
 .hero::before {
@@ -119,7 +119,9 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(14,23,38,0.45) 0%, rgba(14,23,38,0.28) 45%, rgba(14,23,38,0.82) 100%);
+  background:
+    linear-gradient(180deg, rgba(14,23,38,0.45) 0%, rgba(14,23,38,0.28) 45%, rgba(14,23,38,0.82) 100%),
+    linear-gradient(90deg, rgba(14,23,38,0.78) 0%, rgba(14,23,38,0.42) 42%, rgba(14,23,38,0) 78%);
 }
 .hero-inner {
   max-width: 980px;
@@ -289,6 +291,9 @@ a { color: inherit; text-decoration: none; }
 .photo-tile:hover::after,
 .photo-tile:focus-visible::after { opacity: 1; }
 .photo-tile--daybed img { object-position: center 66%; }
+.photo-grid--pool { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .photo-grid--pool { grid-template-columns: repeat(2, 1fr); } }
+.photo-grid--pool .photo-tile { aspect-ratio: 16 / 11; }
 .photo-tile--bedw img { object-position: center 62%; }
 
 .room-gallery-title {
@@ -666,22 +671,13 @@ footer {
 
 <main class="container">
   <h2 class="section-title" id="pool">🏊 하절기 야외수영장</h2>
-  <p class="section-lead">산과 노을을 바라보는 하절기 야외 수영장입니다. 차양막 그늘과 라탄 캐노피 데이베드, 스트로 파라솔이 있는 야외 라운지가 함께 있어요.</p>
-  <section class="photo-grid" aria-label="더 머물다 펜션 하절기 야외수영장 사진">
+  <p class="section-lead">산과 노을을 바라보는 하절기 야외 수영장입니다. 차양막 그늘과 튜브, 파라솔이 있는 야외 라운지가 함께 있어요.</p>
+  <section class="photo-grid photo-grid--pool" aria-label="더 머물다 펜션 하절기 야외수영장 사진">
     <a class="photo-tile" href="./assets/pool-sunset-unicorn.jpg" target="_blank" rel="noopener" data-cap="노을 지는 하절기 야외 수영장" data-desc="해 질 녘 산등성이와 차양막 그늘 아래, 유니콘 튜브가 떠 있는 하절기 야외 수영장" aria-label="노을 지는 하절기 야외 수영장 사진 크게 보기">
       <img src="./assets/pool-sunset-unicorn.jpg" alt="노을 진 초록 산과 차양막 아래, 유니콘 튜브가 떠 있는 더 머물다 펜션 하절기 야외 수영장" width="1697" height="927" loading="lazy">
     </a>
     <a class="photo-tile" href="./assets/pool-daylight-float.jpg" target="_blank" rel="noopener" data-cap="한낮의 하절기 야외 수영장" data-desc="한낮의 파란 하늘 아래 초록 산을 배경으로, 차양막 그늘과 알록달록한 가랜드가 걸린 수영장 물 위에 튜브가 떠 있는 모습" aria-label="한낮의 하절기 야외 수영장 사진 크게 보기">
       <img src="./assets/pool-daylight-float.jpg" alt="한낮의 파란 하늘과 초록 산을 배경으로 차양막 그늘과 알록달록한 가랜드, 분홍·노랑·민트 튜브가 떠 있는 더 머물다 펜션 하절기 야외 수영장" width="1254" height="1254" loading="lazy">
-    </a>
-    <a class="photo-tile photo-tile--daybed" href="./assets/ext-daybed-mountain.jpg" target="_blank" rel="noopener" data-cap="라탄 캐노피 데이베드" data-desc="수영장 옆에서 산 전망을 바라보며 누워 쉴 수 있는 캐노피 데이베드" aria-label="라탄 캐노피 데이베드 사진 크게 보기">
-      <img src="./assets/ext-daybed-mountain.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 그린 쿠션" width="1089" height="1444" loading="lazy">
-    </a>
-    <a class="photo-tile" href="./assets/ext-glass-parasol.jpg" target="_blank" rel="noopener" data-cap="유리 지붕 &amp; 스트로 파라솔" data-desc="하얀 프레임 유리 지붕과 커튼, 스트로 파라솔이 어우러진 야외 라운지" aria-label="유리 지붕 &amp; 스트로 파라솔 사진 크게 보기">
-      <img src="./assets/ext-glass-parasol.jpg" alt="파란 하늘 아래 하얀 유리 지붕과 화이트 커튼, 스트로 파라솔이 있는 더 머물다 펜션 외관" width="1254" height="1254" loading="lazy">
-    </a>
-    <a class="photo-tile" href="./assets/ext-mountain-view-glass.jpg" target="_blank" rel="noopener" data-cap="유리 천장 아래 마운틴뷰" data-desc="흰 커튼이 드리운 유리 천장 아래로 펼쳐진 구례의 초록 산과 파란 하늘" aria-label="유리 천장 아래 마운틴뷰 사진 크게 보기">
-      <img src="./assets/ext-mountain-view-glass.jpg" alt="유리 천장 아래 파라솔과 붉은 기와 지붕 너머로 펼쳐진 초록 산과 흰 구름 하늘" width="1100" height="1430" loading="lazy">
     </a>
   </section>
 
@@ -700,13 +696,22 @@ footer {
   </section>
 
   <h2 class="section-title">🏡 외관·테라스</h2>
-  <p class="section-lead">해 질 녘 조명이 켜지는 글라스하우스와 차양막 아래 선베드·야외 테이블이 있는 테라스입니다.</p>
+  <p class="section-lead">해 질 녘 조명이 켜지는 글라스하우스와 차양막 아래 선베드·야외 테이블, 라탄 캐노피 데이베드가 있는 테라스입니다.</p>
   <section class="photo-grid" aria-label="더 머물다 펜션 외관 및 테라스 사진">
     <a class="photo-tile" href="./assets/ext-bluehour-glass.jpg" target="_blank" rel="noopener" data-cap="해 질 녘 글라스하우스" data-desc="푸른 저녁 하늘과 에디슨 펜던트 조명이 어우러진 유리 천장 외관" aria-label="해 질 녘 글라스하우스 사진 크게 보기">
       <img src="./assets/ext-bluehour-glass.jpg" alt="해 질 녘 푸른 하늘 아래 에디슨 조명이 켜진 유리 천장과 복층 난간이 보이는 더 머물다 펜션 글라스하우스 외관" width="1452" height="1083" loading="lazy">
     </a>
     <a class="photo-tile" href="./assets/ext-terrace-shade.jpg" target="_blank" rel="noopener" data-cap="차양막 아래 테라스" data-desc="썬베드와 야외 테이블, 자쿠지와 글라스하우스, 야외 수영장이 이어지는 테라스" aria-label="차양막 아래 테라스 사진 크게 보기">
       <img src="./assets/ext-terrace-shade.jpg" alt="차양막 그늘 아래 썬베드와 야외 테이블, 자쿠지와 글라스하우스, 뒤편 야외 수영장이 보이는 테라스 전경" width="1469" height="1071" loading="lazy">
+    </a>
+    <a class="photo-tile photo-tile--bedw" href="./assets/ext-mountain-view-glass.jpg" target="_blank" rel="noopener" data-cap="유리 천장 아래 마운틴뷰" data-desc="흰 커튼이 드리운 유리 천장 아래로 펼쳐진 구례의 초록 산과 파란 하늘" aria-label="유리 천장 아래 마운틴뷰 사진 크게 보기">
+      <img src="./assets/ext-mountain-view-glass.jpg" alt="유리 천장 아래 파라솔과 붉은 기와 지붕 너머로 펼쳐진 초록 산과 흰 구름 하늘" width="1100" height="1430" loading="lazy">
+    </a>
+    <a class="photo-tile" href="./assets/ext-glass-parasol.jpg" target="_blank" rel="noopener" data-cap="유리 지붕 &amp; 스트로 파라솔" data-desc="하얀 프레임 유리 지붕과 커튼, 스트로 파라솔이 어우러진 야외 라운지" aria-label="유리 지붕 &amp; 스트로 파라솔 사진 크게 보기">
+      <img src="./assets/ext-glass-parasol.jpg" alt="파란 하늘 아래 하얀 유리 지붕과 화이트 커튼, 스트로 파라솔이 있는 더 머물다 펜션 외관" width="1254" height="1254" loading="lazy">
+    </a>
+    <a class="photo-tile photo-tile--daybed" href="./assets/ext-daybed-mountain.jpg" target="_blank" rel="noopener" data-cap="라탄 캐노피 데이베드" data-desc="수영장 옆에서 산 전망을 바라보며 누워 쉴 수 있는 캐노피 데이베드" aria-label="라탄 캐노피 데이베드 사진 크게 보기">
+      <img src="./assets/ext-daybed-mountain.jpg" alt="초록 산을 배경으로 놓인 야외 라탄 캐노피 데이베드와 그린 쿠션" width="1089" height="1444" loading="lazy">
     </a>
   </section>
 
