@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>preview frame</title>
 <style>html,body{margin:0;padding:0;background:#7a7a7a}iframe{display:block;border:0}</style>
-</head><body><iframe id="m" src="./index.html?preview=1"></iframe>
+</head><body><iframe id="m"></iframe>
 <script>
 var p = new URLSearchParams(location.search);
 var w = parseInt(p.get('w') || '390', 10), h = parseInt(p.get('h') || '844', 10);
 var f = document.getElementById('m');
 f.style.width = w + 'px'; f.style.height = h + 'px';
+f.src = './index.html?preview=1&t=' + Date.now();
 </script>
 </body></html>
